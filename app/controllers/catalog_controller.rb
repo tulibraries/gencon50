@@ -1,7 +1,30 @@
 # frozen_string_literal: true
 
 class CatalogController < ApplicationController
+  # Run protection callbacks before Blacklight search-session tracking creates a Search record.
+  bot_challenge only: %i[
+    index show facet suggest advanced_search raw opensearch page_links
+  ]
+
+  # Blacklight::Catalog provides these actions through an included module.
+  # rubocop:disable Rails/LexicallyScopedActionFilter
+  before_action :reject_head_request_when_turnstile_enabled, only: %i[
+    index show facet suggest advanced_search raw opensearch page_links
+  ]
+  # rubocop:enable Rails/LexicallyScopedActionFilter
+
   include Blacklight::Catalog
+
+  private
+
+    def reject_head_request_when_turnstile_enabled
+      return unless request.head?
+      return unless BotChallengePage::BotChallengePageController.bot_challenge_config.enabled
+
+      head :forbidden
+    end
+
+  public
 
   configure_blacklight do |config|
     config.bootstrap_version = 5
