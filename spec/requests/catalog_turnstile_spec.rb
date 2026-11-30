@@ -19,27 +19,31 @@ RSpec.describe "Catalog Turnstile protection", type: :request do
   end
 
   describe "GET /catalog" do
-    it "challenges an unverified request before searching Solr" do
+    it "challenges an unverified request before tracking searches or searching Solr" do
       expect_any_instance_of(Blacklight::SearchService)
         .not_to receive(:search_results)
 
-      get "/catalog"
+      expect do
+        get "/catalog", params: { q: "turnstile regression test" }
+      end.not_to change(Search, :count)
 
       expect(response).to have_http_status(:forbidden)
     end
   end
 
   describe "HEAD /catalog" do
-    it "blocks an unverified request before searching Solr" do
+    it "blocks an unverified request before tracking searches or searching Solr" do
       expect_any_instance_of(Blacklight::SearchService)
         .not_to receive(:search_results)
 
-      head "/catalog"
+      expect do
+        head "/catalog", params: { q: "turnstile regression test" }
+      end.not_to change(Search, :count)
 
       expect(response).to have_http_status(:forbidden)
     end
 
-    it "blocks a verified session before searching Solr" do
+    it "blocks a verified session before tracking searches or searching Solr" do
       verification_response = instance_double(
         HTTP::Response,
         parse: { "success" => true }
@@ -63,7 +67,9 @@ RSpec.describe "Catalog Turnstile protection", type: :request do
       expect_any_instance_of(Blacklight::SearchService)
         .not_to receive(:search_results)
 
-      head "/catalog"
+      expect do
+        head "/catalog", params: { q: "turnstile regression test" }
+      end.not_to change(Search, :count)
 
       expect(response).to have_http_status(:forbidden)
     end

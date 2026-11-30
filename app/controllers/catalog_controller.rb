@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
 class CatalogController < ApplicationController
-  include Blacklight::Catalog
-
+  # Run protection callbacks before Blacklight search-session tracking creates a Search record.
   bot_challenge only: %i[
     index show facet suggest advanced_search raw opensearch page_links
   ]
@@ -13,6 +12,8 @@ class CatalogController < ApplicationController
     index show facet suggest advanced_search raw opensearch page_links
   ]
   # rubocop:enable Rails/LexicallyScopedActionFilter
+
+  include Blacklight::Catalog
 
   private
 
