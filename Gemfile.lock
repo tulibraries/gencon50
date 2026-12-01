@@ -99,7 +99,7 @@ GEM
     bot_challenge_page (1.2.0)
       http (>= 5.2, < 7)
       rails (>= 7.1, < 8.2)
-    brakeman (7.0.2)
+    brakeman (8.1.1)
       racc
     builder (3.3.0)
     byebug (12.0.0)
