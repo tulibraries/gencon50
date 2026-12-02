@@ -6,7 +6,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 gem "rails", "~> 8.1"
 
 gem "benchmark"
-gem "blacklight", "~> 8.3"
+gem "blacklight", "~> 9.3.0"
 gem "bootsnap", ">= 1.1.0", require: false
 gem "bootstrap"
 gem "carrierwave", "~> 3.1.3"
