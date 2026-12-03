@@ -168,6 +168,11 @@ ul.facet-values li {
 .navbar.navbar-default.navbar-static-top {
 	margin-bottom: 10;
 	background-color: #000;
+
+	.advanced_search {
+		color: #fff !important;
+	}
+
 	.btn-primary {
 		color: #fff;
     background-color: #7e8d1d;
@@ -184,6 +189,11 @@ ul.facet-values li {
  
   .search-query-form {
 	width: 56%;
+
+	@media (max-width: 767.98px) {
+		width: 100%;
+	}
+
   }
 
   .submit-search-text {
