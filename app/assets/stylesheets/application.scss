@@ -217,3 +217,9 @@ ul.facet-values li {
 		margin-top: 28px;
 	}
 }
+
+form.advanced {
+  input.form-control[type="text"]:not(:focus) {
+    border-color: #929292;
+  }
+}
