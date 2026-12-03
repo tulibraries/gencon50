@@ -23,6 +23,16 @@ RSpec.describe "Catalog routes", type: :routing do
     )
   end
 
+  it "routes GET facet suggestions" do
+    expect(get: "/catalog/facet_suggest/game_system_facet").to route_to(
+      "catalog#facet", id: "game_system_facet", only_values: true
+    )
+  end
+
+  it "rejects legacy path-based facet suggestions" do
+    expect(get: "/catalog/facet_suggest/game_system_facet/bunny").not_to be_routable
+  end
+
   it "routes GET autocomplete suggestions" do
     expect(get: "/catalog/suggest").to route_to("catalog#suggest")
   end
