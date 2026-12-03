@@ -65,11 +65,24 @@ RSpec.configure do |config|
   VCR.configure do |config|
     config.cassette_library_dir = "spec/fixtures/vcr_cassettes"
     config.hook_into :webmock
+
+    config.before_record do |interaction|
+      interaction.request.headers.delete_if do |name, _values|
+        name.casecmp?("Authorization")
+      end
+
+      uri = URI.parse(interaction.request.uri)
+      uri.userinfo = nil
+      interaction.request.uri = uri.to_s
+    end
+
+    record_mode = ENV.fetch("VCR", "none").to_sym
+
     config.default_cassette_options = {
-      match_requests_on: [:method]
+      match_requests_on: [:method, :uri, :body],
+      record: record_mode,
+      drop_unused_requests: record_mode == :all
     }
-    record_mode = ENV["VCR"] ? ENV["VCR"].to_sym : :once # VCR=all before rspec command rerecords specified specs
-    config.default_cassette_options = { record: record_mode }
   end
 
 end

@@ -1,14 +1,20 @@
 ---
 http_interactions:
 - request:
-    method: get
-    uri: http://localhost:8090/solr/gencon50-1.0/select?f.event_type_facet.facet.limit=11&f.event_type_facet.facet.mincount=1&f.event_type_facet.facet.sort=count&f.game_system_facet.facet.limit=11&f.game_system_facet.facet.mincount=1&f.game_system_facet.facet.sort=count&f.group_facet.facet.limit=11&f.group_facet.facet.mincount=1&f.group_facet.facet.sort=count&f.year_facet.facet.limit=-1&f.year_facet.facet.mincount=1&f.year_facet.facet.sort=index&facet=true&facet.field=game_system_facet&fl=id,%0A%20%20%20%20%20%20%20%20%20%20%20score,%0A%20%20%20%20%20%20%20%20%20%20%20year_display,%0A%20%20%20%20%20%20%20%20%20%20%20title_display,%0A%20%20%20%20%20%20%20%20%20%20%20short_description_display,%0A%20%20%20%20%20%20%20%20%20%20%20long_description_display&q=Realms&qf=title_t%20short_description_t%20long_description_t%20gm_names_t%20year_t%20also_runs_t%20prize_t%20group_t%20event_type_t%20game_system_t%20rules_edition_t%20age_required_t%20experience_required_t%20duration_t%20website_t%20room_name_t%20table_number_t%20special_category_t%20rules_complexity_t&rows=10&sort=score%20desc,%20year_sort%20desc,%20title_sort%20asc&wt=json
+    method: post
+    uri: http://localhost:8090/solr/gencon50-v3.0.1-dev/select?wt=json
     body:
-      encoding: US-ASCII
-      string: ''
+      encoding: UTF-8
+      string: '{"params":{"qt":null,"qf":"title_t short_description_t long_description_t
+        gm_names_t year_t also_runs_t prize_t group_t event_type_t game_system_t rules_edition_t
+        age_required_t experience_required_t duration_t website_t room_name_t table_number_t
+        special_category_t rules_complexity_t","fl":"id,\n           score,\n           year_display,\n           title_display,\n           short_description_display,\n           long_description_display","rows":10,"spellcheck.q":"Realms","facet":true,"facet.field":["year_facet","group_facet","event_type_facet","game_system_facet"],"f.year_facet.facet.sort":"index","f.year_facet.facet.mincount":1,"f.year_facet.facet.limit":-1,"f.group_facet.facet.sort":"count","f.group_facet.facet.mincount":1,"f.group_facet.facet.limit":11,"f.event_type_facet.facet.sort":"count","f.event_type_facet.facet.mincount":1,"f.event_type_facet.facet.limit":11,"f.game_system_facet.facet.sort":"count","f.game_system_facet.facet.mincount":1,"f.game_system_facet.facet.limit":11,"sort":"score
+        desc, year_sort desc, title_sort asc"},"query":{"bool":{"must":[{"edismax":{"query":"Realms"}}]}}}'
     headers:
       User-Agent:
-      - Faraday v2.7.4
+      - Faraday v2.14.3
+      Content-Type:
+      - application/json
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -18,158 +24,25 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Last-Modified:
-      - Mon, 13 Mar 2023 22:39:17 GMT
-      Etag:
-      - '"MzIyMDAwMDAwMDAwMDAwMFNvbHI="'
+      Content-Security-Policy:
+      - default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self';
+        font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self';
+        style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Xss-Protection:
+      - 1; mode=block
       Content-Type:
       - application/json;charset=utf-8
+      Vary:
+      - Accept-Encoding
       Content-Length:
-      - '10185'
+      - '6459'
     body:
-      encoding: UTF-8
-      string: |
-        {
-          "responseHeader":{
-            "status":0,
-            "QTime":2,
-            "params":{
-              "f.event_type_facet.facet.limit":"11",
-              "f.group_facet.facet.sort":"count",
-              "facet.field":["year_facet",
-                "group_facet",
-                "event_type_facet",
-                "game_system_facet"],
-              "f.group_facet.facet.mincount":"1",
-              "fl":"id,\n           score,\n           year_display,\n           title_display,\n           short_description_display,\n           long_description_display",
-              "f.group_facet.facet.limit":"11",
-              "f.game_system_facet.facet.limit":"11",
-              "f.year_facet.facet.limit":"-1",
-              "sort":"score desc, year_sort desc, title_sort asc",
-              "rows":"10",
-              "f.event_type_facet.facet.sort":"count",
-              "f.event_type_facet.facet.mincount":"1",
-              "f.year_facet.facet.mincount":"1",
-              "q":"Realms",
-              "f.game_system_facet.facet.sort":"count",
-              "f.game_system_facet.facet.mincount":"1",
-              "qf":"title_t short_description_t long_description_t gm_names_t year_t also_runs_t prize_t group_t event_type_t game_system_t rules_edition_t age_required_t experience_required_t duration_t website_t room_name_t table_number_t special_category_t rules_complexity_t",
-              "facet":"true",
-              "wt":"json",
-              "f.year_facet.facet.sort":"index"}},
-          "response":{"numFound":119,"start":0,"maxScore":8.043081,"docs":[
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1237524",
-                "title_display":["Story Realms Preview!"],
-                "short_description_display":["A brand new roleplaying adventure game, where you become the heroes and tell epic stories!"],
-                "long_description_display":["A brand new roleplaying adventure game, where you become the heroes and tell epic stories with your friends and family! Set in the magical Realm of Storm Hollow, Story Realms provides everything you need to play complete heroic adventures in less than an hour. One player takes on the role of Storyteller and runs the adventure for the other players. Everyone works together to create an exciting story and memorable experience. Quick and easy character making lets you jump right in, and quality board game components bring the adventures to life with visual aids and progress trackers that transcend the traditional role-playing experience. "],
-                "score":8.043081},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1237525",
-                "title_display":["Story Realms Preview!"],
-                "short_description_display":["A brand new roleplaying adventure game, where you become the heroes and tell epic stories!"],
-                "long_description_display":["A brand new roleplaying adventure game, where you become the heroes and tell epic stories with your friends and family! Set in the magical Realm of Storm Hollow, Story Realms provides everything you need to play complete heroic adventures in less than an hour. One player takes on the role of Storyteller and runs the adventure for the other players. Everyone works together to create an exciting story and memorable experience. Quick and easy character making lets you jump right in, and quality board game components bring the adventures to life with visual aids and progress trackers that transcend the traditional role-playing experience. "],
-                "score":8.043081},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1237526",
-                "title_display":["Story Realms Preview!"],
-                "short_description_display":["A brand new roleplaying adventure game, where you become the heroes and tell epic stories!"],
-                "long_description_display":["A brand new roleplaying adventure game, where you become the heroes and tell epic stories with your friends and family! Set in the magical Realm of Storm Hollow, Story Realms provides everything you need to play complete heroic adventures in less than an hour. One player takes on the role of Storyteller and runs the adventure for the other players. Everyone works together to create an exciting story and memorable experience. Quick and easy character making lets you jump right in, and quality board game components bring the adventures to life with visual aids and progress trackers that transcend the traditional role-playing experience. "],
-                "score":8.043081},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1237527",
-                "title_display":["Story Realms Preview!"],
-                "short_description_display":["A brand new roleplaying adventure game, where you become the heroes and tell epic stories!"],
-                "long_description_display":["A brand new roleplaying adventure game, where you become the heroes and tell epic stories with your friends and family! Set in the magical Realm of Storm Hollow, Story Realms provides everything you need to play complete heroic adventures in less than an hour. One player takes on the role of Storyteller and runs the adventure for the other players. Everyone works together to create an exciting story and memorable experience. Quick and easy character making lets you jump right in, and quality board game components bring the adventures to life with visual aids and progress trackers that transcend the traditional role-playing experience. "],
-                "score":8.043081},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1238222",
-                "title_display":["Story Realms Preview!"],
-                "short_description_display":["A brand new roleplaying adventure game, where you become the heroes and tell epic stories!"],
-                "long_description_display":["A brand new roleplaying adventure game, where you become the heroes and tell epic stories with your friends and family! Set in the magical Realm of Storm Hollow, Story Realms provides everything you need to play complete heroic adventures in less than an hour. One player takes on the role of Storyteller and runs the adventure for the other players. Everyone works together to create an exciting story and memorable experience. Quick and easy character making lets you jump right in, and quality board game components bring the adventures to life with visual aids and progress trackers that transcend the traditional role-playing experience. "],
-                "score":8.043081},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1238223",
-                "title_display":["Story Realms Preview!"],
-                "short_description_display":["A brand new roleplaying adventure game, where you become the heroes and tell epic stories!"],
-                "long_description_display":["A brand new roleplaying adventure game, where you become the heroes and tell epic stories with your friends and family! Set in the magical Realm of Storm Hollow, Story Realms provides everything you need to play complete heroic adventures in less than an hour. One player takes on the role of Storyteller and runs the adventure for the other players. Everyone works together to create an exciting story and memorable experience. Quick and easy character making lets you jump right in, and quality board game components bring the adventures to life with visual aids and progress trackers that transcend the traditional role-playing experience. "],
-                "score":8.043081},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1237302",
-                "title_display":["Small World Realms"],
-                "short_description_display":["Small World is a land of orcs, dwarves amazons and other zany creatures. Use your troops and special powers to conquer adjacent regions. Come learn to play with the new Small World Realms expansion."],
-                "score":7.9886084},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1231005",
-                "title_display":["Small World Realms"],
-                "short_description_display":["Small World is a land of orcs, dwarves amazons and other zany creatures. Use your troops and special powers to conquer adjacent regions. Come learn to play with the new Small World Realms expansion."],
-                "score":7.9886084},
-              {
-                "year_display":["2012"],
-                "id":"2012-RPG1235121",
-                "title_display":["Ultimate Arena"],
-                "short_description_display":["Choose your race and class then gear up for the fight of your life. Enter the arena and fight against other players and monsters in a battle to the death."],
-                "score":7.549018},
-              {
-                "year_display":["2002"],
-                "title_display":["A Forgotten Realms Celebration"],
-                "long_description_display":["The Forgotten Realms reception is bigger and better than ever as we celebrate the 15th anniversary of the First novel! Join authors and game designers for a question-and-answer session, then rub elbows with all those who keep the Forgotten Realms going."],
-                "id":"2002-9036",
-                "score":7.241196}]
-          },
-          "facet_counts":{
-            "facet_queries":{},
-            "facet_fields":{
-              "year_facet":[
-                "2001",9,
-                "2002",6,
-                "2012",104],
-              "group_facet":[
-                "WIzards of the Coast",62,
-                "Legendary Realms Terrain",9,
-                "Game Salute",6,
-                "Margaret Weis Productions",6,
-                "Goodman Games",4,
-                "Days of Wonder",2,
-                "Pamean Games",2,
-                "Amorphous Blob Games",1,
-                "Candlekeep.com",1,
-                "Game Base 7",1,
-                "Professor Saphorsillias Noxweiler Berf's Deadly Cogwork Contraptions",1],
-              "event_type_facet":[
-                "RPGA - Role Playing Gamers Association!",62,
-                "RPG - Role Playing Game",30,
-                "BGM - Board Game",8,
-                "Seminars, Workshops and Q&As",4,
-                "Roleplaying Games",2,
-                "SEM - Seminar",2,
-                "TCG - Tradable Card Game",2,
-                "Magic-intensive roleplaying for the Forgotten\n Realms",1],
-              "game_system_facet":[
-                "Dungeons & Dragons",63,
-                "Labyrinth Lord",9,
-                "Marvel Heroic Roleplaying",6,
-                "Story Realms",6,
-                "Pathfinder",5,
-                "Dungeon Crawl Classics",4,
-                "[Not Applicable]",4,
-                "Brass & Steel: A Game of Steampunk Adventure",2,
-                "Dungeons & Dragons, 3rd Edition",2,
-                "Savage Worlds",2,
-                "Small World",2]},
-            "facet_ranges":{},
-            "facet_intervals":{},
-            "facet_heatmaps":{}},
-          "spellcheck":{
-            "suggestions":[],
-            "correctlySpelled":true}}
-  recorded_at: Mon, 13 Mar 2023 23:59:07 GMT
-recorded_with: VCR 6.1.0
+      encoding: ASCII-8BIT
+      string: !binary |-
+        ewogICJyZXNwb25zZUhlYWRlciI6ewogICAgInprQ29ubmVjdGVkIjp0cnVlLAogICAgInN0YXR1cyI6MCwKICAgICJRVGltZSI6NCwKICAgICJwYXJhbXMiOnsKICAgICAgImpzb24iOiJ7XCJwYXJhbXNcIjp7XCJxdFwiOm51bGwsXCJxZlwiOlwidGl0bGVfdCBzaG9ydF9kZXNjcmlwdGlvbl90IGxvbmdfZGVzY3JpcHRpb25fdCBnbV9uYW1lc190IHllYXJfdCBhbHNvX3J1bnNfdCBwcml6ZV90IGdyb3VwX3QgZXZlbnRfdHlwZV90IGdhbWVfc3lzdGVtX3QgcnVsZXNfZWRpdGlvbl90IGFnZV9yZXF1aXJlZF90IGV4cGVyaWVuY2VfcmVxdWlyZWRfdCBkdXJhdGlvbl90IHdlYnNpdGVfdCByb29tX25hbWVfdCB0YWJsZV9udW1iZXJfdCBzcGVjaWFsX2NhdGVnb3J5X3QgcnVsZXNfY29tcGxleGl0eV90XCIsXCJmbFwiOlwiaWQsXFxuICAgICAgICAgICBzY29yZSxcXG4gICAgICAgICAgIHllYXJfZGlzcGxheSxcXG4gICAgICAgICAgIHRpdGxlX2Rpc3BsYXksXFxuICAgICAgICAgICBzaG9ydF9kZXNjcmlwdGlvbl9kaXNwbGF5LFxcbiAgICAgICAgICAgbG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5XCIsXCJyb3dzXCI6MTAsXCJzcGVsbGNoZWNrLnFcIjpcIlJlYWxtc1wiLFwiZmFjZXRcIjp0cnVlLFwiZmFjZXQuZmllbGRcIjpbXCJ5ZWFyX2ZhY2V0XCIsXCJncm91cF9mYWNldFwiLFwiZXZlbnRfdHlwZV9mYWNldFwiLFwiZ2FtZV9zeXN0ZW1fZmFjZXRcIl0sXCJmLnllYXJfZmFjZXQuZmFjZXQuc29ydFwiOlwiaW5kZXhcIixcImYueWVhcl9mYWNldC5mYWNldC5taW5jb3VudFwiOjEsXCJmLnllYXJfZmFjZXQuZmFjZXQubGltaXRcIjotMSxcImYuZ3JvdXBfZmFjZXQuZmFjZXQuc29ydFwiOlwiY291bnRcIixcImYuZ3JvdXBfZmFjZXQuZmFjZXQubWluY291bnRcIjoxLFwiZi5ncm91cF9mYWNldC5mYWNldC5saW1pdFwiOjExLFwiZi5ldmVudF90eXBlX2ZhY2V0LmZhY2V0LnNvcnRcIjpcImNvdW50XCIsXCJmLmV2ZW50X3R5cGVfZmFjZXQuZmFjZXQubWluY291bnRcIjoxLFwiZi5ldmVudF90eXBlX2ZhY2V0LmZhY2V0LmxpbWl0XCI6MTEsXCJmLmdhbWVfc3lzdGVtX2ZhY2V0LmZhY2V0LnNvcnRcIjpcImNvdW50XCIsXCJmLmdhbWVfc3lzdGVtX2ZhY2V0LmZhY2V0Lm1pbmNvdW50XCI6MSxcImYuZ2FtZV9zeXN0ZW1fZmFjZXQuZmFjZXQubGltaXRcIjoxMSxcInNvcnRcIjpcInNjb3JlIGRlc2MsIHllYXJfc29ydCBkZXNjLCB0aXRsZV9zb3J0IGFzY1wifSxcInF1ZXJ5XCI6e1wiYm9vbFwiOntcIm11c3RcIjpbe1wiZWRpc21heFwiOntcInF1ZXJ5XCI6XCJSZWFsbXNcIn19XX19fSIsCiAgICAgICJ3dCI6Impzb24iCiAgICB9CiAgfSwKICAicmVzcG9uc2UiOnsKICAgICJudW1Gb3VuZCI6MTk2OCwKICAgICJzdGFydCI6MCwKICAgICJtYXhTY29yZSI6NC43NjgxNTc1LAogICAgIm51bUZvdW5kRXhhY3QiOnRydWUsCiAgICAiZG9jcyI6W3sKICAgICAgInllYXJfZGlzcGxheSI6WyIyMDE0Il0sCiAgICAgICJpZCI6IjIwMTQtQkdNMTQ1NjU2NCIsCiAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIlNtYWxsIFdvcmxkIFJlYWxtcyJdLAogICAgICAic2hvcnRfZGVzY3JpcHRpb25fZGlzcGxheSI6WyJJdCdzIGEgbGFuZCBvZiBvcmNzLCBkd2FydmVzLCBhbWF6b25zLCAmIG90aGVyIHphbnkgY3JlYXR1cmVzLiBVc2UgeW91ciB0cm9vcHMgJiBzcGVjaWFsIHBvd2VycyB0byBjb25xdWVyIGFkamFjZW50IHJlZ2lvbnMuIENvbWUgbGVhcm4gdG8gcGxheSB3aXRoIHRoZSBleHBhbnNpb24uIl0sCiAgICAgICJzY29yZSI6NC43NjgxNTc1CiAgICB9LHsKICAgICAgInllYXJfZGlzcGxheSI6WyIyMDE0Il0sCiAgICAgICJpZCI6IjIwMTQtQkdNMTQ1NjU2NSIsCiAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIlNtYWxsIFdvcmxkIFJlYWxtcyJdLAogICAgICAic2hvcnRfZGVzY3JpcHRpb25fZGlzcGxheSI6WyJJdCdzIGEgbGFuZCBvZiBvcmNzLCBkd2FydmVzLCBhbWF6b25zLCAmIG90aGVyIHphbnkgY3JlYXR1cmVzLiBVc2UgeW91ciB0cm9vcHMgJiBzcGVjaWFsIHBvd2VycyB0byBjb25xdWVyIGFkamFjZW50IHJlZ2lvbnMuIENvbWUgbGVhcm4gdG8gcGxheSB3aXRoIHRoZSBleHBhbnNpb24uIl0sCiAgICAgICJzY29yZSI6NC43NjgxNTc1CiAgICB9LHsKICAgICAgInllYXJfZGlzcGxheSI6WyIyMDE0Il0sCiAgICAgICJpZCI6IjIwMTQtQkdNMTQ1Njg2MSIsCiAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIlNtYWxsIFdvcmxkIFJlYWxtcyJdLAogICAgICAic2hvcnRfZGVzY3JpcHRpb25fZGlzcGxheSI6WyJJdCdzIGEgbGFuZCBvZiBvcmNzLCBkd2FydmVzLCBhbWF6b25zLCAmIG90aGVyIHphbnkgY3JlYXR1cmVzLiBVc2UgeW91ciB0cm9vcHMgJiBzcGVjaWFsIHBvd2VycyB0byBjb25xdWVyIGFkamFjZW50IHJlZ2lvbnMuIENvbWUgbGVhcm4gdG8gcGxheSB3aXRoIHRoZSBleHBhbnNpb24uIl0sCiAgICAgICJzY29yZSI6NC43NjgxNTc1CiAgICB9LHsKICAgICAgInllYXJfZGlzcGxheSI6WyIyMDEyIl0sCiAgICAgICJpZCI6IjIwMTItUlBHMTIzNTEyMSIsCiAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIlVsdGltYXRlIEFyZW5hIl0sCiAgICAgICJzaG9ydF9kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIkNob29zZSB5b3VyIHJhY2UgYW5kIGNsYXNzIHRoZW4gZ2VhciB1cCBmb3IgdGhlIGZpZ2h0IG9mIHlvdXIgbGlmZS4gRW50ZXIgdGhlIGFyZW5hIGFuZCBmaWdodCBhZ2FpbnN0IG90aGVyIHBsYXllcnMgYW5kIG1vbnN0ZXJzIGluIGEgYmF0dGxlIHRvIHRoZSBkZWF0aC4iXSwKICAgICAgInNjb3JlIjo0LjA0NjMxNzYKICAgIH0sewogICAgICAieWVhcl9kaXNwbGF5IjpbIjE5OTIiXSwKICAgICAgInRpdGxlX2Rpc3BsYXkiOlsiQ2hhbXBpb25zIFdhbnRlZCEgICAiXSwKICAgICAgImxvbmdfZGVzY3JpcHRpb25fZGlzcGxheSI6WyJGb3Jnb3R0ZW4gUmVhbG1zLiBUZXN0IHlvdXIga25vd2xlZGdlIHdpdGggdGhlIGJlc3QuIFRoZSByZWFsbXMgYXJlIGluIHR1cm1vaWzigJRFbG1pbnN0ZXIgbGllcyBkZWFk4oCUd2hvIHdpbGwgcmlzZSB0byBwcm90ZWN0IHRoZSByZWFsbXM/IEJyaW5nIHlvdXIgb3duIDE2dGgtMjB0aCBsZXZlbCBjaGFyYWN0ZXIgIl0sCiAgICAgICJpZCI6IjE5OTItNDAwNDU5IiwKICAgICAgInNjb3JlIjo0LjAyNDk0NDMKICAgIH0sewogICAgICAieWVhcl9kaXNwbGF5IjpbIjE5OTQiXSwKICAgICAgInRpdGxlX2Rpc3BsYXkiOlsiVFNSOiBGT1JHT1RURU4gUkVBTE1TIEFsbCBTdGFycyJdLAogICAgICAiaWQiOiIxOTk0LTcwMDA0OCIsCiAgICAgICJsb25nX2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiU2VtaW5hci4gSm9pbiB0aGUgQWxsIFN0YXJzIG9mIHRoZSBSZWFsbXMgYXMgdGhleSBkaXNjdXNzIHRoZSBwYXN0IHllYXLigJlzIFJlYWxtcyBwcm9kdWN0cyBhbmQgcHJvdmlkZSBhIGdsaW1wc2Ugb2YgdGhpbmdzIHRvIGNvbWUuIFNoYXJlIGFuZWNkb3RlcyBhYm91dCB0aGUgUmVhbG1zIHdpdGggaXRzIGNyZWF0b3JzLiJdLAogICAgICAic2NvcmUiOjQuMDIyNjUxNwogICAgfSx7CiAgICAgICJ5ZWFyX2Rpc3BsYXkiOlsiMjAwMSJdLAogICAgICAidGl0bGVfZGlzcGxheSI6WyJEJkQgM3JkIEVkLiwgVXAgdGhlIFRvd2VyIl0sCiAgICAgICJsb25nX2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiQSBjbGFzcyBvZiB5b3VuZyBtYWdlbGluZ3Mgc2V0cyBmb3J0aCB0byBtYWtlIGFuIGltcHJlc3Npb24gYSBwb3dlcmZ1bCBhcmNod2l6YXJkLiBUaGUgcHJpemU/IEFuIGFwcHJlbnRpY2VzaGlwIHdpdGhcbiBvbmUgb2YgdGhlIG1vc3QgcG93ZXJmdWwgbWFnZXMgaW4gdGhlIFJlYWxtcy4gRmlyc3QgY29tZXMgdGhlIHRlc3QuIE1hZ2ljLWludGVuc2l2ZSByb2xlcGxheWluZyBmb3IgdGhlIEZvcmdvdHRlblxuIFJlYWxtcy4iXSwKICAgICAgImlkIjoiMjAwMS04MDA0OCIsCiAgICAgICJzY29yZSI6My45NjcxNjQKICAgIH0sewogICAgICAieWVhcl9kaXNwbGF5IjpbIjE5OTAiXSwKICAgICAgImlkIjoiMTk5MC05MDAwNTMiLAogICAgICAidGl0bGVfZGlzcGxheSI6WyJGT1JHT1RURU4gUkVBTE1TIE5vdmVscyJdLAogICAgICAibG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIkNvbWUgZXhwbG9yZSB0aGUgUmVhbG1zIHdpdGggb3VyIGd1aWRlcywgYmVzdCBzZWxsaW5nIGF1dGhvcnMgb2YgdGhlIEZPUkdPVFRFTiBSRUFMTVMgbGluZSBvZiBib29rcy4iXSwKICAgICAgInNjb3JlIjozLjk2MTQ3NDcKICAgIH0sewogICAgICAieWVhcl9kaXNwbGF5IjpbIjE5OTYiXSwKICAgICAgInRpdGxlX2Rpc3BsYXkiOlsiUmVhbG1zcGVha+KEoiJdLAogICAgICAiaWQiOiIxOTk2LTcwMDEwOSIsCiAgICAgICJsb25nX2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiSm9pbiBCcnlvbiBXaXNjaHN0YWR0LCBlZGl0b3IgZm9yIHRoZSBGb3Jnb3R0ZW4gUmVhbG1zIGZhbnppbmUsIGFzIGhlIGRpc2N1c3NlcyB0aGUgZnV0dXJlIG9mIHRoZSBSZWFsbXMuIl0sCiAgICAgICJzY29yZSI6My45MjkzMzc3CiAgICB9LHsKICAgICAgInllYXJfZGlzcGxheSI6WyIyMDAwIl0sCiAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIkZvcmdvdHRlbiBSZWFsbXMgQnJlYWtmYXN0Il0sCiAgICAgICJsb25nX2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiU3RhcnQgeW91ciBHZW4gQ29uIGRheSB3aXRoIGEgUmVhbG1zIGJyZWFrZmFzdCEgQWxsIG9mIHRoZSBSZWFsbXMgdGVhbSBkZXNpZ25lcnMsIGVkaXRvcnMsIGFuZCBtYW5hZ2VycyB3aWxsIGJlIG9uIGhhbmQgdG8gc3dhcCBSZWFsbXMgdGFsZXMgYW5kIHRyYWRlIHRhbGwgc3Rvcmllcy4gQnJlYWtmYXN0IGlzIG9uIHVzIChwcm92aWRlZCB5b3UgYnJpbmcgdXMgYW4gZXZlbnQgdGlja2V0KSEgIl0sCiAgICAgICJpZCI6IjIwMDAtNzMzIiwKICAgICAgInNjb3JlIjozLjkxNzEyODYKICAgIH1dCiAgfSwKICAiZmFjZXRfY291bnRzIjp7CiAgICAiZmFjZXRfcXVlcmllcyI6eyB9LAogICAgImZhY2V0X2ZpZWxkcyI6ewogICAgICAieWVhcl9mYWNldCI6WyIxOTg0IiwxLCIxOTg3Iiw0LCIxOTg4IiwxMSwiMTk4OSIsOSwiMTk5MCIsMTksIjE5OTEiLDEyLCIxOTkyIiwxMywiMTk5MyIsMTMsIjE5OTQiLDExLCIxOTk1Iiw1LCIxOTk2IiwxMywiMTk5NyIsMTMsIjE5OTgiLDI3LCIxOTk5IiwxOCwiMjAwMCIsMjQsIjIwMDEiLDksIjIwMDIiLDYsIjIwMDMiLDM3LCIyMDA0IiwyLCIyMDA1IiwyMCwiMjAwNiIsMjAsIjIwMDciLDM2LCIyMDA4IiwyLCIyMDA5Iiw3NywiMjAxMCIsNTAsIjIwMTEiLDU5LCIyMDEyIiwxMDQsIjIwMTMiLDc1LCIyMDE0IiwxNjcsIjIwMTUiLDg2LCIyMDE2Iiw2NywiMjAxNyIsMTgwLCIyMDE4Iiw4OSwiMjAxOSIsODEsIjIwMjAiLDMxLCIyMDIxIiwxMjksIjIwMjQiLDIzNCwiMjAyNSIsMjE0XSwKICAgICAgImdyb3VwX2ZhY2V0IjpbIldpemFyZHMgb2YgdGhlIENvYXN0IiwyNDgsIldoaXRlIFdpemFyZCBHYW1lcyBMTEMiLDExMywiV2hpdGUgV2l6YXJkIEdhbWVzIiwxMTIsIlN0ZWFtRm9yZ2VkIEdhbWVzIiw5OCwiUGFzdGltZXMiLDk1LCJHYW1lcyBXb3Jrc2hvcCIsODgsIkdhbWUgQmFzZSA3Iiw2NCwiV0l6YXJkcyBvZiB0aGUgQ29hc3QiLDYyLCJSZWFsbXMgb2YgV29uZGVyIiw1OCwiQmFsZG1hbiBHYW1lcyBMTEMiLDU3LCJSaXNpbmcgUGhvZW5peCBHYW1pbmcgQ2x1YiIsNTZdLAogICAgICAiZXZlbnRfdHlwZV9mYWNldCI6WyJSUEcgLSBSb2xlIFBsYXlpbmcgR2FtZSIsNDE2LCJCR00gLSBCb2FyZCBHYW1lIiw0MDEsIkNHTSAtIE5vbi1Db2xsZWN0aWJsZSAvIFRyYWRhYmxlIENhcmQgR2FtZSIsMzA2LCJSUEdBIC0gUm9sZSBQbGF5aW5nIEdhbWVycyBBc3NvY2lhdGlvbiEiLDI0MiwiVENHIC0gVHJhZGFibGUgQ2FyZCBHYW1lIiwxMzgsIk5NTiAtIE5vbi1IaXN0b3JpY2FsIE1pbmlhdHVyZXMiLDkwLCJTRU0gLSBTZW1pbmFyIiw0OSwiRU5UIC0gRW50ZXJ0YWlubWVudCBFdmVudHMiLDMyLCJSUEdBIC0gUm9sZSBQbGF5aW5nIEdhbWVzIEFzc29jaWF0aW9uIiwyOCwiUk9MRS1QTEFZSU5HIEdBTUUiLDIwLCJTZW1pbmFycyIsMTddLAogICAgICAiZ2FtZV9zeXN0ZW1fZmFjZXQiOlsiRHVuZ2VvbnMgJiBEcmFnb25zIiw0MzksIlN0YXIgUmVhbG1zIiwxNjMsIkRhcmsgU291bHM6IFRoZSBCb2FyZCBHYW1lIiw5OCwiTWFnaWM6IFRoZSBHYXRoZXJpbmciLDk1LCJBZ2Ugb2YgU2lnbWFyIiw4OCwiSGVybyBSZWFsbXMiLDczLCJJbmVzdHJhIGQzMCIsNTgsIkxvcmRzIG9mIFdhdGVyZGVlcCIsNDEsIlVubWF0Y2hlZCIsMzgsIkR1bmdlb24gJiBEcmFnb25zIiwzNiwiUGF0aGZpbmRlciIsMjRdCiAgICB9LAogICAgImZhY2V0X3JhbmdlcyI6eyB9LAogICAgImZhY2V0X2ludGVydmFscyI6eyB9LAogICAgImZhY2V0X2hlYXRtYXBzIjp7IH0KICB9LAogICJzcGVsbGNoZWNrIjp7CiAgICAic3VnZ2VzdGlvbnMiOlsgXSwKICAgICJjb3JyZWN0bHlTcGVsbGVkIjp0cnVlCiAgfQp9
+  recorded_at: Thu, 03 Dec 2026 21:02:34 GMT
+recorded_with: VCR 6.3.1

@@ -1,14 +1,19 @@
 ---
 http_interactions:
 - request:
-    method: get
-    uri: http://localhost:8090/solr/gencon50-1.0/select?f.event_type_facet.facet.limit=11&f.event_type_facet.facet.mincount=1&f.event_type_facet.facet.sort=count&f.game_system_facet.facet.limit=11&f.game_system_facet.facet.mincount=1&f.game_system_facet.facet.sort=count&f.group_facet.facet.limit=11&f.group_facet.facet.mincount=1&f.group_facet.facet.sort=count&f.year_facet.facet.limit=-1&f.year_facet.facet.mincount=1&f.year_facet.facet.sort=index&facet=true&facet.field=game_system_facet&fl=id,%0A%20%20%20%20%20%20%20%20%20%20%20score,%0A%20%20%20%20%20%20%20%20%20%20%20year_display,%0A%20%20%20%20%20%20%20%20%20%20%20title_display,%0A%20%20%20%20%20%20%20%20%20%20%20short_description_display,%0A%20%20%20%20%20%20%20%20%20%20%20long_description_display&pf=game_system_t&q=Dungeons%20%26%20Dragons&qf=game_system_t&rows=10&sort=score%20desc,%20year_sort%20desc,%20title_sort%20asc&wt=json
+    method: post
+    uri: http://localhost:8090/solr/gencon50-v3.0.1-dev/select?wt=json
     body:
-      encoding: US-ASCII
-      string: ''
+      encoding: UTF-8
+      string: '{"params":{"qt":null,"qf":"game_system_t","fl":"id,\n           score,\n           year_display,\n           title_display,\n           short_description_display,\n           long_description_display","rows":10,"pf":"game_system_t","spellcheck.q":"Dungeons
+        \u0026 Dragons","facet":true,"facet.field":["year_facet","group_facet","event_type_facet","game_system_facet"],"f.year_facet.facet.sort":"index","f.year_facet.facet.mincount":1,"f.year_facet.facet.limit":-1,"f.group_facet.facet.sort":"count","f.group_facet.facet.mincount":1,"f.group_facet.facet.limit":11,"f.event_type_facet.facet.sort":"count","f.event_type_facet.facet.mincount":1,"f.event_type_facet.facet.limit":11,"f.game_system_facet.facet.sort":"count","f.game_system_facet.facet.mincount":1,"f.game_system_facet.facet.limit":11,"sort":"score
+        desc, year_sort desc, title_sort asc"},"query":{"bool":{"must":[{"edismax":{"qf":"game_system_t","pf":"game_system_t","query":"Dungeons
+        \u0026 Dragons"}}]}}}'
     headers:
       User-Agent:
-      - Faraday v2.7.4
+      - Faraday v2.14.3
+      Content-Type:
+      - application/json
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -18,153 +23,25 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Last-Modified:
-      - Mon, 13 Mar 2023 22:39:17 GMT
-      Etag:
-      - '"MzIyMDAwMDAwMDAwMDAwMFNvbHI="'
+      Content-Security-Policy:
+      - default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self';
+        font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self';
+        style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Xss-Protection:
+      - 1; mode=block
       Content-Type:
       - application/json;charset=utf-8
+      Vary:
+      - Accept-Encoding
       Content-Length:
-      - '8620'
+      - '9973'
     body:
-      encoding: UTF-8
-      string: |
-        {
-          "responseHeader":{
-            "status":0,
-            "QTime":2,
-            "params":{
-              "f.event_type_facet.facet.limit":"11",
-              "f.group_facet.facet.sort":"count",
-              "facet.field":["year_facet",
-                "group_facet",
-                "event_type_facet",
-                "game_system_facet"],
-              "f.group_facet.facet.mincount":"1",
-              "fl":"id,\n           score,\n           year_display,\n           title_display,\n           short_description_display,\n           long_description_display",
-              "f.group_facet.facet.limit":"11",
-              "f.game_system_facet.facet.limit":"11",
-              "f.year_facet.facet.limit":"-1",
-              "sort":"score desc, year_sort desc, title_sort asc",
-              "rows":"10",
-              "f.event_type_facet.facet.sort":"count",
-              "f.event_type_facet.facet.mincount":"1",
-              "f.year_facet.facet.mincount":"1",
-              "q":"Dungeons & Dragons",
-              "f.game_system_facet.facet.sort":"count",
-              "f.game_system_facet.facet.mincount":"1",
-              "qf":"game_system_t",
-              "pf":"game_system_t",
-              "facet":"true",
-              "wt":"json",
-              "f.year_facet.facet.sort":"index"}},
-          "response":{"numFound":613,"start":0,"maxScore":11.935431,"docs":[
-              {
-                "year_display":["2012"],
-                "id":"2012-RPG1231412",
-                "title_display":["8 lost kingdom Horror Dungeon Krall: Act 1 Golbin Part 1 Missing sheep"],
-                "short_description_display":["You will try and survive. The ECL is up to 5 levels above the party. It is mostly a classic Arthurian world, but there are Asian elements. "],
-                "score":11.935431},
-              {
-                "year_display":["2012"],
-                "id":"2012-RPG1230566",
-                "title_display":["A Twist in Time - Chapter 4-We are off to save the Princess, the wonderful Princess of...."],
-                "short_description_display":["Roun czar on your side, Done! Roun Army to open 2nd front, Done! Protect the Princess, well 2 out of three is not really that bad. Nazi fighting aside, it is time to save the Princess."],
-                "long_description_display":["Roun czar on your side, Done! Roun Army to open second front, Done!, Protect the Princess, well 2 out of three is not really that bad....Who would have thought that when you signed up to fight the Nazis, you would end up in a different world, saving an honest to goodness, magic wielding Princess from blood thirsty pirates...makes dropping into occupied France 9 months ago seem easy now..."],
-                "score":11.935431},
-              {
-                "year_display":["2012"],
-                "id":"2012-RPG1230167",
-                "title_display":["All But Shipwrecked"],
-                "short_description_display":["You awaken on the shore of the underdark with no memories, and a simple mission before you. However, getting out unscathed with the prize will be much trickier than it seems... good luck!"],
-                "score":11.935431},
-              {
-                "year_display":["2012"],
-                "id":"2012-RPGA1235216",
-                "title_display":["AoA 5-1 - The Descent"],
-                "short_description_display":["You feel a call, drawing you toward the depths of the Dragon's Bowl - where some say the Dragon first tore itself from the earth. Does it now contain your only hope to pay the Levy?"],
-                "long_description_display":["You feel a call, drawing you toward the isolated depths of the Dragon's Bowl - where some say the Dragon first tore itself from the earth. Does it now contain your only hope to pay the Levy? Who else hears the call, and who or what is the caller?"],
-                "score":11.935431},
-              {
-                "year_display":["2012"],
-                "id":"2012-RPGA1235218",
-                "title_display":["AoA 5-1 - The Descent"],
-                "short_description_display":["You feel a call, drawing you toward the depths of the Dragon's Bowl - where some say the Dragon first tore itself from the earth. Does it now contain your only hope to pay the Levy?"],
-                "long_description_display":["You feel a call, drawing you toward the isolated depths of the Dragon's Bowl - where some say the Dragon first tore itself from the earth. Does it now contain your only hope to pay the Levy? Who else hears the call, and who or what is the caller?"],
-                "score":11.935431},
-              {
-                "year_display":["2012"],
-                "id":"2012-RPGA1235214",
-                "title_display":["AoA 5-1 - The Descent"],
-                "short_description_display":["You feel a call, drawing you toward the depths of the Dragon's Bowl - where some say the Dragon first tore itself from the earth. Does it now contain your only hope to pay the Levy?"],
-                "long_description_display":["You feel a call, drawing you toward the isolated depths of the Dragon's Bowl - where some say the Dragon first tore itself from the earth. Does it now contain your only hope to pay the Levy? Who else hears the call, and who or what is the caller?"],
-                "score":11.935431},
-              {
-                "year_display":["2012"],
-                "id":"2012-RPGA1235215",
-                "title_display":["AoA 5-1 - The Descent"],
-                "short_description_display":["You feel a call, drawing you toward the depths of the Dragon's Bowl - where some say the Dragon first tore itself from the earth. Does it now contain your only hope to pay the Levy?"],
-                "long_description_display":["You feel a call, drawing you toward the isolated depths of the Dragon's Bowl - where some say the Dragon first tore itself from the earth. Does it now contain your only hope to pay the Levy? Who else hears the call, and who or what is the caller?"],
-                "score":11.935431},
-              {
-                "year_display":["2012"],
-                "id":"2012-RPGA1235217",
-                "title_display":["AoA 5-1 - The Descent"],
-                "short_description_display":["You feel a call, drawing you toward the depths of the Dragon's Bowl - where some say the Dragon first tore itself from the earth. Does it now contain your only hope to pay the Levy?"],
-                "long_description_display":["You feel a call, drawing you toward the isolated depths of the Dragon's Bowl - where some say the Dragon first tore itself from the earth. Does it now contain your only hope to pay the Levy? Who else hears the call, and who or what is the caller?"],
-                "score":11.935431},
-              {
-                "year_display":["2012"],
-                "id":"2012-RPGA1235219",
-                "title_display":["AoA 5-1 - The Descent"],
-                "short_description_display":["You feel a call, drawing you toward the depths of the Dragon's Bowl - where some say the Dragon first tore itself from the earth. Does it now contain your only hope to pay the Levy?"],
-                "long_description_display":["You feel a call, drawing you toward the isolated depths of the Dragon's Bowl - where some say the Dragon first tore itself from the earth. Does it now contain your only hope to pay the Levy? Who else hears the call, and who or what is the caller?"],
-                "score":11.935431},
-              {
-                "year_display":["2012"],
-                "id":"2012-RPGA1235220",
-                "title_display":["AoA 5-1 - The Descent"],
-                "short_description_display":["You feel a call, drawing you toward the depths of the Dragon's Bowl - where some say the Dragon first tore itself from the earth. Does it now contain your only hope to pay the Levy?"],
-                "long_description_display":["You feel a call, drawing you toward the isolated depths of the Dragon's Bowl - where some say the Dragon first tore itself from the earth. Does it now contain your only hope to pay the Levy? Who else hears the call, and who or what is the caller?"],
-                "score":11.935431}]
-          },
-          "facet_counts":{
-            "facet_queries":{},
-            "facet_fields":{
-              "year_facet":[
-                "2002",272,
-                "2012",341],
-              "group_facet":[
-                "WIzards of the Coast",203,
-                "Game Base 7",36,
-                "BYOV",6,
-                "The Seekers",5,
-                "Infinite Imaginations, Inc.",4,
-                "Lynnvander Inc.",4,
-                "Reality Simulations, Inc.",4,
-                "The SuperiCore Group",4,
-                "Wolfcon",4,
-                "Darkness Remembered",3,
-                "InkPen Productions",3],
-              "event_type_facet":[
-                "Roleplaying Games",270,
-                "RPGA - Role Playing Gamers Association!",203,
-                "RPG - Role Playing Game",133,
-                "BGM - Board Game",4,
-                "Live Action Roleplaying Games",1,
-                "NMN - Non-Historical Miniatures",1,
-                "Non-Historical Miniatures",1],
-              "game_system_facet":[
-                "Dungeons & Dragons",425,
-                "Dungeons & Dragons, 3rd Edition",102,
-                "Advanced Dungeons & Dragons",81,
-                "Dungeons & Dragons Gamma World",4,
-                "Dungeons & Dragons Miniatures",1]},
-            "facet_ranges":{},
-            "facet_intervals":{},
-            "facet_heatmaps":{}},
-          "spellcheck":{
-            "suggestions":[],
-            "correctlySpelled":true}}
-  recorded_at: Mon, 13 Mar 2023 23:59:08 GMT
-recorded_with: VCR 6.1.0
+      encoding: ASCII-8BIT
+      string: !binary |-
+        ewogICJyZXNwb25zZUhlYWRlciI6ewogICAgInprQ29ubmVjdGVkIjp0cnVlLAogICAgInN0YXR1cyI6MCwKICAgICJRVGltZSI6NSwKICAgICJwYXJhbXMiOnsKICAgICAgImpzb24iOiJ7XCJwYXJhbXNcIjp7XCJxdFwiOm51bGwsXCJxZlwiOlwiZ2FtZV9zeXN0ZW1fdFwiLFwiZmxcIjpcImlkLFxcbiAgICAgICAgICAgc2NvcmUsXFxuICAgICAgICAgICB5ZWFyX2Rpc3BsYXksXFxuICAgICAgICAgICB0aXRsZV9kaXNwbGF5LFxcbiAgICAgICAgICAgc2hvcnRfZGVzY3JpcHRpb25fZGlzcGxheSxcXG4gICAgICAgICAgIGxvbmdfZGVzY3JpcHRpb25fZGlzcGxheVwiLFwicm93c1wiOjEwLFwicGZcIjpcImdhbWVfc3lzdGVtX3RcIixcInNwZWxsY2hlY2sucVwiOlwiRHVuZ2VvbnMgXFx1MDAyNiBEcmFnb25zXCIsXCJmYWNldFwiOnRydWUsXCJmYWNldC5maWVsZFwiOltcInllYXJfZmFjZXRcIixcImdyb3VwX2ZhY2V0XCIsXCJldmVudF90eXBlX2ZhY2V0XCIsXCJnYW1lX3N5c3RlbV9mYWNldFwiXSxcImYueWVhcl9mYWNldC5mYWNldC5zb3J0XCI6XCJpbmRleFwiLFwiZi55ZWFyX2ZhY2V0LmZhY2V0Lm1pbmNvdW50XCI6MSxcImYueWVhcl9mYWNldC5mYWNldC5saW1pdFwiOi0xLFwiZi5ncm91cF9mYWNldC5mYWNldC5zb3J0XCI6XCJjb3VudFwiLFwiZi5ncm91cF9mYWNldC5mYWNldC5taW5jb3VudFwiOjEsXCJmLmdyb3VwX2ZhY2V0LmZhY2V0LmxpbWl0XCI6MTEsXCJmLmV2ZW50X3R5cGVfZmFjZXQuZmFjZXQuc29ydFwiOlwiY291bnRcIixcImYuZXZlbnRfdHlwZV9mYWNldC5mYWNldC5taW5jb3VudFwiOjEsXCJmLmV2ZW50X3R5cGVfZmFjZXQuZmFjZXQubGltaXRcIjoxMSxcImYuZ2FtZV9zeXN0ZW1fZmFjZXQuZmFjZXQuc29ydFwiOlwiY291bnRcIixcImYuZ2FtZV9zeXN0ZW1fZmFjZXQuZmFjZXQubWluY291bnRcIjoxLFwiZi5nYW1lX3N5c3RlbV9mYWNldC5mYWNldC5saW1pdFwiOjExLFwic29ydFwiOlwic2NvcmUgZGVzYywgeWVhcl9zb3J0IGRlc2MsIHRpdGxlX3NvcnQgYXNjXCJ9LFwicXVlcnlcIjp7XCJib29sXCI6e1wibXVzdFwiOlt7XCJlZGlzbWF4XCI6e1wicWZcIjpcImdhbWVfc3lzdGVtX3RcIixcInBmXCI6XCJnYW1lX3N5c3RlbV90XCIsXCJxdWVyeVwiOlwiRHVuZ2VvbnMgXFx1MDAyNiBEcmFnb25zXCJ9fV19fX0iLAogICAgICAid3QiOiJqc29uIgogICAgfQogIH0sCiAgInJlc3BvbnNlIjp7CiAgICAibnVtRm91bmQiOjEyMDM3LAogICAgInN0YXJ0IjowLAogICAgIm1heFNjb3JlIjo1LjUxNTk4NzQsCiAgICAibnVtRm91bmRFeGFjdCI6dHJ1ZSwKICAgICJkb2NzIjpbewogICAgICAieWVhcl9kaXNwbGF5IjpbIjIwMjUiXSwKICAgICAgImlkIjoiMjAyNS1SUEcyNU5EMjg1Njk4IiwKICAgICAgInRpdGxlX2Rpc3BsYXkiOlsiJ1R3YXMgVGhlIE5pZ2h0IEJlZm9yZSBFdmlsIENocmlzdG1hcyJdLAogICAgICAic2hvcnRfZGVzY3JpcHRpb25fZGlzcGxheSI6WyJJdCBoYXMgYmVlbiAzMDAwIHllYXJzIGFuZCB0aGUgYW5jaWVudCBjZWxlc3RpYWwgYmVpbmcga25vd24gYXMgJ1NhbnRhIENsYXVzZScgaGFzIGZpbmFsbHkgcmV0dXJuZWQgdG8gaGlzIHBlb3BsZS4gQnV0IHRoaXMgaXMgbm90IHRoZSBuaWNlIHdvcmxkIGhlIGxlZnQgYmVoaW5kLCB0aGUgd29ybGQgaGFzIGJlY29tZSBuYXVnaHR5ISJdLAogICAgICAibG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIkFuZCBzbywgU2FudGEgaGFzIGRlY2lkZWQgdG8gb2ZmZXIgb25lIGZpbmFsIGdpZnQgdG8gdGhlIGNoaWxkcmVuIG9mIHRoZSB3b3JsZC4gVGhlIGNsZWFuc2luZyBmaXJlLiBCdXQgaG9wZSBzdGlsbCByZW1haW5zIGZvciB0aGUgcGVvcGxlIG9mIHRoZSB3b3JsZCEgRm9yIFNhbnRhIGhhcyBncm93biB3ZWFrIGluIGhpcyB5ZWFycyBvZiBkb3JtYW5jeS4gQSBicmF2ZSBncm91cCBvZiBhZHZlbnR1cmVycyB0cmF2ZWxzIHRvIHRoZSBmYXIgbm9ydGggdG8gcHV0IGFuIGVuZCB0byBTYW50YSdzIHBsYW5zLiBUaGV5IGFycml2ZSBhdCBTYW50YSdzIHdvcmtzaG9wIG9uIHRoZSBldmUgb2YgRXZpbCBDaHJpc3RtYXMhIl0sCiAgICAgICJzY29yZSI6NS41MTU5ODc0CiAgICB9LHsKICAgICAgInllYXJfZGlzcGxheSI6WyIyMDI1Il0sCiAgICAgICJpZCI6IjIwMjUtUlBHMjVORDI4NTY5OSIsCiAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIidUd2FzIFRoZSBOaWdodCBCZWZvcmUgRXZpbCBDaHJpc3RtYXMiXSwKICAgICAgInNob3J0X2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiSXQgaGFzIGJlZW4gMzAwMCB5ZWFycyBhbmQgdGhlIGFuY2llbnQgY2VsZXN0aWFsIGJlaW5nIGtub3duIGFzICdTYW50YSBDbGF1c2UnIGhhcyBmaW5hbGx5IHJldHVybmVkIHRvIGhpcyBwZW9wbGUuIEJ1dCB0aGlzIGlzIG5vdCB0aGUgbmljZSB3b3JsZCBoZSBsZWZ0IGJlaGluZCwgdGhlIHdvcmxkIGhhcyBiZWNvbWUgbmF1Z2h0eSEiXSwKICAgICAgImxvbmdfZGVzY3JpcHRpb25fZGlzcGxheSI6WyJBbmQgc28sIFNhbnRhIGhhcyBkZWNpZGVkIHRvIG9mZmVyIG9uZSBmaW5hbCBnaWZ0IHRvIHRoZSBjaGlsZHJlbiBvZiB0aGUgd29ybGQuIFRoZSBjbGVhbnNpbmcgZmlyZS4gQnV0IGhvcGUgc3RpbGwgcmVtYWlucyBmb3IgdGhlIHBlb3BsZSBvZiB0aGUgd29ybGQhIEZvciBTYW50YSBoYXMgZ3Jvd24gd2VhayBpbiBoaXMgeWVhcnMgb2YgZG9ybWFuY3kuIEEgYnJhdmUgZ3JvdXAgb2YgYWR2ZW50dXJlcnMgdHJhdmVscyB0byB0aGUgZmFyIG5vcnRoIHRvIHB1dCBhbiBlbmQgdG8gU2FudGEncyBwbGFucy4gVGhleSBhcnJpdmUgYXQgU2FudGEncyB3b3Jrc2hvcCBvbiB0aGUgZXZlIG9mIEV2aWwgQ2hyaXN0bWFzISJdLAogICAgICAic2NvcmUiOjUuNTE1OTg3NAogICAgfSx7CiAgICAgICJ5ZWFyX2Rpc3BsYXkiOlsiMjAyNSJdLAogICAgICAiaWQiOiIyMDI1LVJQRzI1TkQyNzY4MDYiLAogICAgICAidGl0bGVfZGlzcGxheSI6WyIzRCBEdW5nZW9uIENyYXdsZXJzOiBUaGUgQW5jaWVudCBDcnlwdHMgb2YgQnJvbmRlbnZvbGQiXSwKICAgICAgInNob3J0X2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiRHVuZ2VvbiBjcmF3bGVycyB1bml0ZSEgRGFuZ2VycyBsdXJrIGFyb3VuZCBldmVyeSBjb3JuZXIgeWV0LCBzbyBkb2VzIGxvb3QuLmFuZCBHTE9SWSEgRG8geW91IGhhdmUgd2hhdCBpdCB0YWtlcyB0byBwcmV2YWlsPyJdLAogICAgICAibG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIkRpdmUgZGVlcCBpbnRvIHRoaXMgZnVsbHkgM0QgZHVuZ2VvbiBsYXlvdXQgdG8gYnJhdmUgaXRzIGRhbmdlcnMsIGdhaW4gaXRzIHRyZWFzdXJlLCBhbmQgcmlzZSBhYm92ZSB5b3VyIHBlZXJzIHRvIGdhaW4gdWx0aW1hdGUgZ2xvcnkgYXMgdGhlIDNEIER1bmdlb24gQ3Jhd2xlcnMgQ2hhbXBpb24hIEEgbWluaSBnYW1lc2hvdyB0aGVtZWQsIHJ1bGVzIGxpZ2h0IGFkdmVudHVyZSBnYW1lIGluIHRoZSB3b3JsZCBvZiBaeWF0aMOpLiBHcmVhdCBmb3IgZmFtaWxpZXMgb3IgZ2FtZXJzIHJlYWR5IGZvciBzb21lIGxpZ2h0LWhlYXJ0ZWQgZnVuISJdLAogICAgICAic2NvcmUiOjUuNTE1OTg3NAogICAgfSx7CiAgICAgICJ5ZWFyX2Rpc3BsYXkiOlsiMjAyNSJdLAogICAgICAiaWQiOiIyMDI1LVJQRzI1TkQyNzY4MDgiLAogICAgICAidGl0bGVfZGlzcGxheSI6WyIzRCBEdW5nZW9uIENyYXdsZXJzOiBUaGUgQW5jaWVudCBDcnlwdHMgb2YgQnJvbmRlbnZvbGQiXSwKICAgICAgInNob3J0X2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiRHVuZ2VvbiBjcmF3bGVycyB1bml0ZSEgRGFuZ2VycyBsdXJrIGFyb3VuZCBldmVyeSBjb3JuZXIgeWV0LCBzbyBkb2VzIGxvb3QuLmFuZCBHTE9SWSEgRG8geW91IGhhdmUgd2hhdCBpdCB0YWtlcyB0byBwcmV2YWlsPyJdLAogICAgICAibG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIkRpdmUgZGVlcCBpbnRvIHRoaXMgZnVsbHkgM0QgZHVuZ2VvbiBsYXlvdXQgdG8gYnJhdmUgaXRzIGRhbmdlcnMsIGdhaW4gaXRzIHRyZWFzdXJlLCBhbmQgcmlzZSBhYm92ZSB5b3VyIHBlZXJzIHRvIGdhaW4gdWx0aW1hdGUgZ2xvcnkgYXMgdGhlIDNEIER1bmdlb24gQ3Jhd2xlcnMgQ2hhbXBpb24hIEEgbWluaSBnYW1lc2hvdyB0aGVtZWQsIHJ1bGVzIGxpZ2h0IGFkdmVudHVyZSBnYW1lIGluIHRoZSB3b3JsZCBvZiBaeWF0aMOpLiBHcmVhdCBmb3IgZmFtaWxpZXMgb3IgZ2FtZXJzIHJlYWR5IGZvciBzb21lIGxpZ2h0LWhlYXJ0ZWQgZnVuISJdLAogICAgICAic2NvcmUiOjUuNTE1OTg3NAogICAgfSx7CiAgICAgICJ5ZWFyX2Rpc3BsYXkiOlsiMjAyNSJdLAogICAgICAiaWQiOiIyMDI1LVJQRzI1TkQyNzY4MTAiLAogICAgICAidGl0bGVfZGlzcGxheSI6WyIzRCBEdW5nZW9uIENyYXdsZXJzOiBUaGUgQW5jaWVudCBDcnlwdHMgb2YgQnJvbmRlbnZvbGQiXSwKICAgICAgInNob3J0X2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiRHVuZ2VvbiBjcmF3bGVycyB1bml0ZSEgRGFuZ2VycyBsdXJrIGFyb3VuZCBldmVyeSBjb3JuZXIgeWV0LCBzbyBkb2VzIGxvb3QuLmFuZCBHTE9SWSEgRG8geW91IGhhdmUgd2hhdCBpdCB0YWtlcyB0byBwcmV2YWlsPyJdLAogICAgICAibG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIkRpdmUgZGVlcCBpbnRvIHRoaXMgZnVsbHkgM0QgZHVuZ2VvbiBsYXlvdXQgdG8gYnJhdmUgaXRzIGRhbmdlcnMsIGdhaW4gaXRzIHRyZWFzdXJlLCBhbmQgcmlzZSBhYm92ZSB5b3VyIHBlZXJzIHRvIGdhaW4gdWx0aW1hdGUgZ2xvcnkgYXMgdGhlIDNEIER1bmdlb24gQ3Jhd2xlcnMgQ2hhbXBpb24hIEEgbWluaSBnYW1lc2hvdyB0aGVtZWQsIHJ1bGVzIGxpZ2h0IGFkdmVudHVyZSBnYW1lIGluIHRoZSB3b3JsZCBvZiBaeWF0aMOpLiBHcmVhdCBmb3IgZmFtaWxpZXMgb3IgZ2FtZXJzIHJlYWR5IGZvciBzb21lIGxpZ2h0LWhlYXJ0ZWQgZnVuISJdLAogICAgICAic2NvcmUiOjUuNTE1OTg3NAogICAgfSx7CiAgICAgICJ5ZWFyX2Rpc3BsYXkiOlsiMjAyNSJdLAogICAgICAiaWQiOiIyMDI1LVJQRzI1TkQyNzY4MTEiLAogICAgICAidGl0bGVfZGlzcGxheSI6WyIzRCBEdW5nZW9uIENyYXdsZXJzOiBUaGUgQW5jaWVudCBDcnlwdHMgb2YgQnJvbmRlbnZvbGQiXSwKICAgICAgInNob3J0X2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiRHVuZ2VvbiBjcmF3bGVycyB1bml0ZSEgRGFuZ2VycyBsdXJrIGFyb3VuZCBldmVyeSBjb3JuZXIgeWV0LCBzbyBkb2VzIGxvb3QuLmFuZCBHTE9SWSEgRG8geW91IGhhdmUgd2hhdCBpdCB0YWtlcyB0byBwcmV2YWlsPyJdLAogICAgICAibG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIkRpdmUgZGVlcCBpbnRvIHRoaXMgZnVsbHkgM0QgZHVuZ2VvbiBsYXlvdXQgdG8gYnJhdmUgaXRzIGRhbmdlcnMsIGdhaW4gaXRzIHRyZWFzdXJlLCBhbmQgcmlzZSBhYm92ZSB5b3VyIHBlZXJzIHRvIGdhaW4gdWx0aW1hdGUgZ2xvcnkgYXMgdGhlIDNEIER1bmdlb24gQ3Jhd2xlcnMgQ2hhbXBpb24hIEEgbWluaSBnYW1lc2hvdyB0aGVtZWQsIHJ1bGVzIGxpZ2h0IGFkdmVudHVyZSBnYW1lIGluIHRoZSB3b3JsZCBvZiBaeWF0aMOpLiBHcmVhdCBmb3IgZmFtaWxpZXMgb3IgZ2FtZXJzIHJlYWR5IGZvciBzb21lIGxpZ2h0LWhlYXJ0ZWQgZnVuISJdLAogICAgICAic2NvcmUiOjUuNTE1OTg3NAogICAgfSx7CiAgICAgICJ5ZWFyX2Rpc3BsYXkiOlsiMjAyNSJdLAogICAgICAiaWQiOiIyMDI1LVJQRzI1TkQyNzY4MTMiLAogICAgICAidGl0bGVfZGlzcGxheSI6WyIzRCBEdW5nZW9uIENyYXdsZXJzOiBUaGUgQW5jaWVudCBDcnlwdHMgb2YgQnJvbmRlbnZvbGQiXSwKICAgICAgInNob3J0X2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiRHVuZ2VvbiBjcmF3bGVycyB1bml0ZSEgRGFuZ2VycyBsdXJrIGFyb3VuZCBldmVyeSBjb3JuZXIgeWV0LCBzbyBkb2VzIGxvb3QuLmFuZCBHTE9SWSEgRG8geW91IGhhdmUgd2hhdCBpdCB0YWtlcyB0byBwcmV2YWlsPyJdLAogICAgICAibG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIkRpdmUgZGVlcCBpbnRvIHRoaXMgZnVsbHkgM0QgZHVuZ2VvbiBsYXlvdXQgdG8gYnJhdmUgaXRzIGRhbmdlcnMsIGdhaW4gaXRzIHRyZWFzdXJlLCBhbmQgcmlzZSBhYm92ZSB5b3VyIHBlZXJzIHRvIGdhaW4gdWx0aW1hdGUgZ2xvcnkgYXMgdGhlIDNEIER1bmdlb24gQ3Jhd2xlcnMgQ2hhbXBpb24hIEEgbWluaSBnYW1lc2hvdyB0aGVtZWQsIHJ1bGVzIGxpZ2h0IGFkdmVudHVyZSBnYW1lIGluIHRoZSB3b3JsZCBvZiBaeWF0aMOpLiBHcmVhdCBmb3IgZmFtaWxpZXMgb3IgZ2FtZXJzIHJlYWR5IGZvciBzb21lIGxpZ2h0LWhlYXJ0ZWQgZnVuISJdLAogICAgICAic2NvcmUiOjUuNTE1OTg3NAogICAgfSx7CiAgICAgICJ5ZWFyX2Rpc3BsYXkiOlsiMjAyNSJdLAogICAgICAiaWQiOiIyMDI1LVJQRzI1TkQyNzY4MzMiLAogICAgICAidGl0bGVfZGlzcGxheSI6WyIzRCBEdW5nZW9uIENyYXdsZXJzOiBUaGUgQW5jaWVudCBDcnlwdHMgb2YgQnJvbmRlbnZvbGQiXSwKICAgICAgInNob3J0X2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiRHVuZ2VvbiBjcmF3bGVycyB1bml0ZSEgRGFuZ2VycyBsdXJrIGFyb3VuZCBldmVyeSBjb3JuZXIgeWV0LCBzbyBkb2VzIGxvb3QuLmFuZCBHTE9SWSEgRG8geW91IGhhdmUgd2hhdCBpdCB0YWtlcyB0byBwcmV2YWlsPyJdLAogICAgICAibG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIkRpdmUgZGVlcCBpbnRvIHRoaXMgZnVsbHkgM0QgZHVuZ2VvbiBsYXlvdXQgdG8gYnJhdmUgaXRzIGRhbmdlcnMsIGdhaW4gaXRzIHRyZWFzdXJlLCBhbmQgcmlzZSBhYm92ZSB5b3VyIHBlZXJzIHRvIGdhaW4gdWx0aW1hdGUgZ2xvcnkgYXMgdGhlIDNEIER1bmdlb24gQ3Jhd2xlcnMgQ2hhbXBpb24hIEEgbWluaSBnYW1lc2hvdyB0aGVtZWQsIHJ1bGVzIGxpZ2h0IGFkdmVudHVyZSBnYW1lIGluIHRoZSB3b3JsZCBvZiBaeWF0aMOpLiBHcmVhdCBmb3IgZmFtaWxpZXMgb3IgZ2FtZXJzIHJlYWR5IGZvciBzb21lIGxpZ2h0LWhlYXJ0ZWQgZnVuISJdLAogICAgICAic2NvcmUiOjUuNTE1OTg3NAogICAgfSx7CiAgICAgICJ5ZWFyX2Rpc3BsYXkiOlsiMjAyNSJdLAogICAgICAiaWQiOiIyMDI1LVJQRzI1TkQyNzY4MzQiLAogICAgICAidGl0bGVfZGlzcGxheSI6WyIzRCBEdW5nZW9uIENyYXdsZXJzOiBUaGUgQW5jaWVudCBDcnlwdHMgb2YgQnJvbmRlbnZvbGQiXSwKICAgICAgInNob3J0X2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiRHVuZ2VvbiBjcmF3bGVycyB1bml0ZSEgRGFuZ2VycyBsdXJrIGFyb3VuZCBldmVyeSBjb3JuZXIgeWV0LCBzbyBkb2VzIGxvb3QuLmFuZCBHTE9SWSEgRG8geW91IGhhdmUgd2hhdCBpdCB0YWtlcyB0byBwcmV2YWlsPyJdLAogICAgICAibG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIkRpdmUgZGVlcCBpbnRvIHRoaXMgZnVsbHkgM0QgZHVuZ2VvbiBsYXlvdXQgdG8gYnJhdmUgaXRzIGRhbmdlcnMsIGdhaW4gaXRzIHRyZWFzdXJlLCBhbmQgcmlzZSBhYm92ZSB5b3VyIHBlZXJzIHRvIGdhaW4gdWx0aW1hdGUgZ2xvcnkgYXMgdGhlIDNEIER1bmdlb24gQ3Jhd2xlcnMgQ2hhbXBpb24hIEEgbWluaSBnYW1lc2hvdyB0aGVtZWQsIHJ1bGVzIGxpZ2h0IGFkdmVudHVyZSBnYW1lIGluIHRoZSB3b3JsZCBvZiBaeWF0aMOpLiBHcmVhdCBmb3IgZmFtaWxpZXMgb3IgZ2FtZXJzIHJlYWR5IGZvciBzb21lIGxpZ2h0LWhlYXJ0ZWQgZnVuISJdLAogICAgICAic2NvcmUiOjUuNTE1OTg3NAogICAgfSx7CiAgICAgICJ5ZWFyX2Rpc3BsYXkiOlsiMjAyNSJdLAogICAgICAiaWQiOiIyMDI1LVJQRzI1TkQyNzY4MzUiLAogICAgICAidGl0bGVfZGlzcGxheSI6WyIzRCBEdW5nZW9uIENyYXdsZXJzOiBUaGUgQW5jaWVudCBDcnlwdHMgb2YgQnJvbmRlbnZvbGQiXSwKICAgICAgInNob3J0X2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiRHVuZ2VvbiBjcmF3bGVycyB1bml0ZSEgRGFuZ2VycyBsdXJrIGFyb3VuZCBldmVyeSBjb3JuZXIgeWV0LCBzbyBkb2VzIGxvb3QuLmFuZCBHTE9SWSEgRG8geW91IGhhdmUgd2hhdCBpdCB0YWtlcyB0byBwcmV2YWlsPyJdLAogICAgICAibG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIkRpdmUgZGVlcCBpbnRvIHRoaXMgZnVsbHkgM0QgZHVuZ2VvbiBsYXlvdXQgdG8gYnJhdmUgaXRzIGRhbmdlcnMsIGdhaW4gaXRzIHRyZWFzdXJlLCBhbmQgcmlzZSBhYm92ZSB5b3VyIHBlZXJzIHRvIGdhaW4gdWx0aW1hdGUgZ2xvcnkgYXMgdGhlIDNEIER1bmdlb24gQ3Jhd2xlcnMgQ2hhbXBpb24hIEEgbWluaSBnYW1lc2hvdyB0aGVtZWQsIHJ1bGVzIGxpZ2h0IGFkdmVudHVyZSBnYW1lIGluIHRoZSB3b3JsZCBvZiBaeWF0aMOpLiBHcmVhdCBmb3IgZmFtaWxpZXMgb3IgZ2FtZXJzIHJlYWR5IGZvciBzb21lIGxpZ2h0LWhlYXJ0ZWQgZnVuISJdLAogICAgICAic2NvcmUiOjUuNTE1OTg3NAogICAgfV0KICB9LAogICJmYWNldF9jb3VudHMiOnsKICAgICJmYWNldF9xdWVyaWVzIjp7IH0sCiAgICAiZmFjZXRfZmllbGRzIjp7CiAgICAgICJ5ZWFyX2ZhY2V0IjpbIjE5OTIiLDQsIjE5OTMiLDMsIjE5OTUiLDIsIjE5OTYiLDEsIjIwMDAiLDIxNSwiMjAwMiIsMjcyLCIyMDAzIiwxOTAsIjIwMDQiLDMyMiwiMjAwNSIsMzk0LCIyMDA2Iiw0MDQsIjIwMDciLDI3MSwiMjAwOCIsMTk4LCIyMDA5Iiw1MDYsIjIwMTAiLDM0NSwiMjAxMSIsNDEwLCIyMDEyIiwzNDEsIjIwMTMiLDIyNywiMjAxNCIsMzA5LCIyMDE1Iiw0MDIsIjIwMTYiLDU5MSwiMjAxNyIsNzgxLCIyMDE4Iiw3NzUsIjIwMTkiLDExMDUsIjIwMjAiLDgwMSwiMjAyMSIsNTIwLCIyMDI0IiwxMzY3LCIyMDI1IiwxMjgxXSwKICAgICAgImdyb3VwX2ZhY2V0IjpbIkJhbGRtYW4gR2FtZXMgTExDIiwxNjE1LCJXaXphcmRzIG9mIHRoZSBDb2FzdCIsMTA5MCwiR2FtZSBCYXNlIDciLDYyNSwiTm8gUmFpbHMgQWR2ZW50dXJlIFRlYW0iLDU4NiwiVE9HIEV2ZW50cyBUZWFtIiw0MDgsIk90dGF3YSBSZWQgU2hpcnRzIiwyMjgsIktvYm9sZCBQcmVzcyIsMjI2LCJXSXphcmRzIG9mIHRoZSBDb2FzdCIsMjAzLCJJbmRlcGVuZGVudCIsMTc4LCJCYWxkbWFuIEdhbWVzIiwxNzIsIkdvb2V5IEN1YmUiLDE2OF0sCiAgICAgICJldmVudF90eXBlX2ZhY2V0IjpbIlJQRyAtIFJvbGUgUGxheWluZyBHYW1lIiw5MzQ5LCJSUEdBIC0gUm9sZSBQbGF5aW5nIEdhbWVycyBBc3NvY2lhdGlvbiEiLDEwOTgsIk5NTiAtIE5vbi1IaXN0b3JpY2FsIE1pbmlhdHVyZXMiLDM5MCwiUlBHQSAtIFJvbGUgUGxheWluZyBHYW1lcnMgQXNzb2NpYXRpb24iLDMwMywiUm9sZXBsYXlpbmcgR2FtZXMiLDI3MCwiUlBHQSAtIFJvbGVwbGF5aW5nIiwyNTMsIlJvbGVwbGF5aW5nIiwyMTMsIkVHTSAtIEVsZWN0cm9uaWMgR2FtZXMiLDcwLCJCR00gLSBCb2FyZCBHYW1lIiwzOSwiTk0gLSBOb24tSGlzdG9yaWNhbCBNaW5pYXR1cmVzIiwxNiwiU0VNIC0gU2VtaW5hciIsMTBdLAogICAgICAiZ2FtZV9zeXN0ZW1fZmFjZXQiOlsiRHVuZ2VvbnMgJiBEcmFnb25zIiwxMDI5MCwiQWR2YW5jZWQgRHVuZ2VvbnMgJiBEcmFnb25zIiwzNzcsIkR1bmdlb25zIGFuZCBEcmFnb25zIiwyOTcsIkR1bmdlb25zICYgRHJhZ29ucyBNaW5pYXR1cmVzIiwyOTYsIkR1bmdlb25zICYgRHJhZ29ucyAtIExpdmluZyBHcmV5aGF3ayIsMTQzLCJEdW5nZW9ucyAmIERyYWdvbnMsIDNyZCBFZGl0aW9uIiwxMDIsIkR1bmdlb25zICYgRHJhZ29ucyBDYW1wYWlnbnMiLDEwMCwiQWR2YW5jZWQgRHVuZ2VvbnMgYW5kIERyYWdvbnMiLDcyLCJEdW5nZW9ucyAmIERyYWdvbnMtQmxhY2ttb29yIiw2MywiQWR2YW5jZWQgRHVuZ2VvbnMgJiBEcmFnb25zICIsNDAsIkR1bmdlb25zICYgRHJhZ29ucyAiLDM1XQogICAgfSwKICAgICJmYWNldF9yYW5nZXMiOnsgfSwKICAgICJmYWNldF9pbnRlcnZhbHMiOnsgfSwKICAgICJmYWNldF9oZWF0bWFwcyI6eyB9CiAgfSwKICAic3BlbGxjaGVjayI6ewogICAgInN1Z2dlc3Rpb25zIjpbIF0sCiAgICAiY29ycmVjdGx5U3BlbGxlZCI6dHJ1ZQogIH0KfQ==
+  recorded_at: Thu, 03 Dec 2026 21:02:34 GMT
+recorded_with: VCR 6.3.1

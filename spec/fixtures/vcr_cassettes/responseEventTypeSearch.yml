@@ -1,14 +1,19 @@
 ---
 http_interactions:
 - request:
-    method: get
-    uri: http://localhost:8090/solr/gencon50-1.0/select?f.event_type_facet.facet.limit=11&f.event_type_facet.facet.mincount=1&f.event_type_facet.facet.sort=count&f.game_system_facet.facet.limit=11&f.game_system_facet.facet.mincount=1&f.game_system_facet.facet.sort=count&f.group_facet.facet.limit=11&f.group_facet.facet.mincount=1&f.group_facet.facet.sort=count&f.year_facet.facet.limit=-1&f.year_facet.facet.mincount=1&f.year_facet.facet.sort=index&facet=true&facet.field=game_system_facet&fl=id,%0A%20%20%20%20%20%20%20%20%20%20%20score,%0A%20%20%20%20%20%20%20%20%20%20%20year_display,%0A%20%20%20%20%20%20%20%20%20%20%20title_display,%0A%20%20%20%20%20%20%20%20%20%20%20short_description_display,%0A%20%20%20%20%20%20%20%20%20%20%20long_description_display&pf=event_type_t&q=BGM%20-%20Board%20Game&qf=event_type_t&rows=10&sort=score%20desc,%20year_sort%20desc,%20title_sort%20asc&wt=json
+    method: post
+    uri: http://localhost:8090/solr/gencon50-v3.0.1-dev/select?wt=json
     body:
-      encoding: US-ASCII
-      string: ''
+      encoding: UTF-8
+      string: '{"params":{"qt":null,"qf":"event_type_t","fl":"id,\n           score,\n           year_display,\n           title_display,\n           short_description_display,\n           long_description_display","rows":10,"pf":"event_type_t","spellcheck.q":"BGM
+        - Board Game","facet":true,"facet.field":["year_facet","group_facet","event_type_facet","game_system_facet"],"f.year_facet.facet.sort":"index","f.year_facet.facet.mincount":1,"f.year_facet.facet.limit":-1,"f.group_facet.facet.sort":"count","f.group_facet.facet.mincount":1,"f.group_facet.facet.limit":11,"f.event_type_facet.facet.sort":"count","f.event_type_facet.facet.mincount":1,"f.event_type_facet.facet.limit":11,"f.game_system_facet.facet.sort":"count","f.game_system_facet.facet.mincount":1,"f.game_system_facet.facet.limit":11,"sort":"score
+        desc, year_sort desc, title_sort asc"},"query":{"bool":{"must":[{"edismax":{"qf":"event_type_t","pf":"event_type_t","query":"BGM
+        - Board Game"}}]}}}'
     headers:
       User-Agent:
-      - Faraday v2.7.4
+      - Faraday v2.14.3
+      Content-Type:
+      - application/json
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -18,147 +23,119 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Last-Modified:
-      - Mon, 13 Mar 2023 22:39:17 GMT
-      Etag:
-      - '"MzIyMDAwMDAwMDAwMDAwMFNvbHI="'
+      Content-Security-Policy:
+      - default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self';
+        font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self';
+        style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Xss-Protection:
+      - 1; mode=block
       Content-Type:
       - application/json;charset=utf-8
+      Vary:
+      - Accept-Encoding
       Content-Length:
-      - '6000'
+      - '6463'
     body:
-      encoding: UTF-8
-      string: |
+      encoding: ASCII-8BIT
+      string: |-
         {
           "responseHeader":{
+            "zkConnected":true,
             "status":0,
-            "QTime":4,
+            "QTime":20,
             "params":{
-              "f.event_type_facet.facet.limit":"11",
-              "f.group_facet.facet.sort":"count",
-              "facet.field":["year_facet",
-                "group_facet",
-                "event_type_facet",
-                "game_system_facet"],
-              "f.group_facet.facet.mincount":"1",
-              "fl":"id,\n           score,\n           year_display,\n           title_display,\n           short_description_display,\n           long_description_display",
-              "f.group_facet.facet.limit":"11",
-              "f.game_system_facet.facet.limit":"11",
-              "f.year_facet.facet.limit":"-1",
-              "sort":"score desc, year_sort desc, title_sort asc",
-              "rows":"10",
-              "f.event_type_facet.facet.sort":"count",
-              "f.event_type_facet.facet.mincount":"1",
-              "f.year_facet.facet.mincount":"1",
-              "q":"BGM - Board Game",
-              "f.game_system_facet.facet.sort":"count",
-              "f.game_system_facet.facet.mincount":"1",
-              "qf":"event_type_t",
-              "pf":"event_type_t",
-              "facet":"true",
-              "wt":"json",
-              "f.year_facet.facet.sort":"index"}},
-          "response":{"numFound":2336,"start":0,"maxScore":8.508665,"docs":[
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1230015",
-                "title_display":["10 Days in Africa Tournament"],
-                "short_description_display":["Light strategy style game. No experience necessary. If younger than 10 years, must have parent or experience with the game. Prizes for first and second place!"],
-                "score":8.508665},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1230031",
-                "title_display":["10 Days in Asia Tournament"],
-                "short_description_display":["Light strategy style game. No experience necessary. If participants under the age of 10, must have parent present or experience with the game. Prizes for first and second place!"],
-                "score":8.508665},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1230020",
-                "title_display":["10 Days in Europe Tournament"],
-                "short_description_display":["Light strategy style game. No experience necessary. If under age 10, must have parent present or experience with the game. Prizes for first and second place."],
-                "score":8.508665},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1230025",
-                "title_display":["10 Days in the Americas Tournament"],
-                "short_description_display":["Light strategy style game. No experience necessary. If under age 10, must have parent present or experience with the game. Prizes for first and second place!"],
-                "score":8.508665},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1230024",
-                "title_display":["10 Days in the USA Tournament"],
-                "short_description_display":["Light strategy style game. No experience necessary. If under age 10, must have parent present or experience with the game. Prizes for first and second place!"],
-                "score":8.508665},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1230318",
-                "title_display":["1830 Tournament Final"],
-                "short_description_display":["Win one of the qualifying games of 1830 to advance to the 1830 Touranment Final. Mayfair's newly release 1830 Classic Version will be used in the finals. PBT."],
-                "score":8.508665},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1237852",
-                "title_display":["1830 Tournament Qualifier"],
-                "short_description_display":["Come play just for fun or to compete in the tournament. Play the new release of classic 1830. One win advances to the 1830 Final. This event also qualifies for the 18xx Tournament. PBT."],
-                "score":8.508665},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1230315",
-                "title_display":["1830 Tournament Qualifier"],
-                "short_description_display":["Come play just for fun or to compete in the tournament. Play the new release of classic 1830. One win advances to the 1830 Final. This event also qualifies for the 18xx Tournament. PBT."],
-                "score":8.508665},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1230316",
-                "title_display":["1830 Tournament Qualifier"],
-                "short_description_display":["Come play just for fun or to compete in the tournament. Play the new release of classic 1830. One win advances to the 1830 Final. This event also qualifies for the 18xx Tournament. PBT."],
-                "score":8.508665},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1230317",
-                "title_display":["1830 Tournament Qualifier"],
-                "short_description_display":["Come play just for fun or to compete in the tournament. Play the new release of classic 1830. One win advances to the 1830 Final. This event also qualifies for the 18xx Tournament. PBT."],
-                "score":8.508665}]
+              "json":"{\"params\":{\"qt\":null,\"qf\":\"event_type_t\",\"fl\":\"id,\\n           score,\\n           year_display,\\n           title_display,\\n           short_description_display,\\n           long_description_display\",\"rows\":10,\"pf\":\"event_type_t\",\"spellcheck.q\":\"BGM - Board Game\",\"facet\":true,\"facet.field\":[\"year_facet\",\"group_facet\",\"event_type_facet\",\"game_system_facet\"],\"f.year_facet.facet.sort\":\"index\",\"f.year_facet.facet.mincount\":1,\"f.year_facet.facet.limit\":-1,\"f.group_facet.facet.sort\":\"count\",\"f.group_facet.facet.mincount\":1,\"f.group_facet.facet.limit\":11,\"f.event_type_facet.facet.sort\":\"count\",\"f.event_type_facet.facet.mincount\":1,\"f.event_type_facet.facet.limit\":11,\"f.game_system_facet.facet.sort\":\"count\",\"f.game_system_facet.facet.mincount\":1,\"f.game_system_facet.facet.limit\":11,\"sort\":\"score desc, year_sort desc, title_sort asc\"},\"query\":{\"bool\":{\"must\":[{\"edismax\":{\"qf\":\"event_type_t\",\"pf\":\"event_type_t\",\"query\":\"BGM - Board Game\"}}]}}}",
+              "wt":"json"
+            }
+          },
+          "response":{
+            "numFound":70946,
+            "start":0,
+            "maxScore":2.941732,
+            "numFoundExact":true,
+            "docs":[{
+              "year_display":["2025"],
+              "id":"2025-BGM25ND296854",
+              "title_display":["1775: Rebellion"],
+              "short_description_display":["Award winning area control game of the American Revolution. The game can accommodate 4 players as each side has two factions."],
+              "long_description_display":["In 1775: Rebellion, players take the roles of the American Continental Army and Patriots against the British Army and the Loyalists. Each side tries to control the colonies, provinces and territories. They call on the aid of Native Americans, as well as the German Hessians and French Army in order to successfully birth a revolution or quell the rebellion. The four factions each use their own deck of cards to move their units into positions. Battles are resolved quickly with custom dice. If you can control an entire colony, province or territory you raise a flag. When the game ends with the signing of the Treaty of Paris, the side with the most flag markers is the winner."],
+              "score":2.941732
+            },{
+              "year_display":["2025"],
+              "id":"2025-BGM25ND276550",
+              "title_display":["18xx Potluck"],
+              "short_description_display":["Rules not taught. Build track & manipulate stock in any of the 18xx variants. Some games provided, bring the ones you like to play."],
+              "score":2.941732
+            },{
+              "year_display":["2025"],
+              "id":"2025-BGM25ND276551",
+              "title_display":["18xx Potluck"],
+              "short_description_display":["Rules not taught. Build track & manipulate stock in any of the 18xx variants. Some games provided, bring the ones you like to play."],
+              "score":2.941732
+            },{
+              "year_display":["2025"],
+              "id":"2025-BGM25ND276552",
+              "title_display":["18xx Potluck"],
+              "short_description_display":["Rules not taught. Build track & manipulate stock in any of the 18xx variants. Some games provided, bring the ones you like to play."],
+              "score":2.941732
+            },{
+              "year_display":["2025"],
+              "id":"2025-BGM25ND276553",
+              "title_display":["18xx Potluck"],
+              "short_description_display":["Rules not taught. Build track & manipulate stock in any of the 18xx variants. Some games provided, bring the ones you like to play."],
+              "score":2.941732
+            },{
+              "year_display":["2025"],
+              "id":"2025-BGM25ND276554",
+              "title_display":["18xx Potluck"],
+              "short_description_display":["Rules not taught. Build track & manipulate stock in any of the 18xx variants. Some games provided, bring the ones you like to play."],
+              "score":2.941732
+            },{
+              "year_display":["2025"],
+              "id":"2025-BGM25ND276555",
+              "title_display":["18xx Potluck"],
+              "short_description_display":["Rules not taught. Build track & manipulate stock in any of the 18xx variants. Some games provided, bring the ones you like to play."],
+              "score":2.941732
+            },{
+              "year_display":["2025"],
+              "id":"2025-BGM25ND276556",
+              "title_display":["18xx Potluck"],
+              "short_description_display":["Rules not taught. Build track & manipulate stock in any of the 18xx variants. Some games provided, bring the ones you like to play."],
+              "score":2.941732
+            },{
+              "year_display":["2025"],
+              "id":"2025-BGM25ND276557",
+              "title_display":["18xx Potluck"],
+              "short_description_display":["Rules not taught. Build track & manipulate stock in any of the 18xx variants. Some games provided, bring the ones you like to play."],
+              "score":2.941732
+            },{
+              "year_display":["2025"],
+              "id":"2025-BGM25ND276558",
+              "title_display":["18xx Potluck"],
+              "short_description_display":["Rules not taught. Build track & manipulate stock in any of the 18xx variants. Some games provided, bring the ones you like to play."],
+              "score":2.941732
+            }]
           },
           "facet_counts":{
-            "facet_queries":{},
+            "facet_queries":{ },
             "facet_fields":{
-              "year_facet":[
-                "2001",2,
-                "2012",2334],
-              "group_facet":[
-                "Mayfair Games",599,
-                "Fantasy Flight Games",277,
-                "Train Gamers Association",205,
-                "Game Salute",131,
-                "Alderac Entertainment Group",101,
-                "Game Base 7",86,
-                "Rogue Judges",80,
-                "Fight in the Skies Society",78,
-                "Steve Jackson Games - Men In Black",74,
-                "SmoreySwamp Axis & Allies Gamers",48,
-                "Days of Wonder",46],
-              "event_type_facet":[
-                "BGM - Board Game",2334,
-                "Lord of the Rings Board Game",1,
-                "board game",1],
-              "game_system_facet":[
-                "Ticket to Ride",72,
-                "Empire Builder",70,
-                "Settlers of Catan",58,
-                "Axis & Allies",46,
-                "Various",42,
-                "Smash Up",40,
-                "Mage Wars",33,
-                "The Settlers of Catan",32,
-                "Elder Sign",31,
-                "Heap",30,
-                "Descent: Journeys in the Dark",28]},
-            "facet_ranges":{},
-            "facet_intervals":{},
-            "facet_heatmaps":{}},
+              "year_facet":["1980",44,"1982",5,"1987",2,"2001",2,"2003",823,"2004",1096,"2005",1070,"2006",1118,"2007",1262,"2008",1051,"2009",1291,"2010",1239,"2011",2325,"2012",2334,"2013",2967,"2014",3305,"2015",4254,"2016",5102,"2017",5922,"2018",6564,"2019",7220,"2020",2005,"2021",2868,"2024",8835,"2025",8242],
+              "group_facet":["Mayfair Games",5172,"Czech Games Edition",3863,"Game Base 7",3330,"Train Gamers Association",2782,"Fight in the Skies Society",2467,"Fantasy Flight Games",2270,"Rogue Judges",1752,"Grand Gaming Academy",846,"Alderac Entertainment Group",827,"Gut Bustin' Games",729,"Floodgate Games",686],
+              "event_type_facet":["BGM - Board Game",67904,"BG - Board Game",2989,"MULTI-PLAYER BOARD GAME TOURNAMENTS Please Bring A Copy Of The Game",31,"TWO-PLAYER BOARD GAME TOURNAMENTS Please Bring A Copy Of The Game",13,"board game",7,"Lord of the Rings Board Game",1,"board game from Avalon Hill",1],
+              "game_system_facet":["Axis & Allies",813,"Ticket to Ride",732,"Empire Builder",707,"Galaxy Trucker",434,"King of Tokyo",400,"Catan",399,"Settlers of Catan",380,"Codenames",356,"Robo Rally",322,"Arkham Horror",302,"Dawn Patrol",287]
+            },
+            "facet_ranges":{ },
+            "facet_intervals":{ },
+            "facet_heatmaps":{ }
+          },
           "spellcheck":{
-            "suggestions":[],
-            "correctlySpelled":true}}
-  recorded_at: Mon, 13 Mar 2023 23:59:08 GMT
-recorded_with: VCR 6.1.0
+            "suggestions":[ ],
+            "correctlySpelled":true
+          }
+        }
+  recorded_at: Thu, 03 Dec 2026 21:02:34 GMT
+recorded_with: VCR 6.3.1

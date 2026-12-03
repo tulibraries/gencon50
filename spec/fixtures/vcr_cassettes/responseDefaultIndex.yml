@@ -1,14 +1,20 @@
 ---
 http_interactions:
 - request:
-    method: get
-    uri: http://localhost:8090/solr/gencon50-1.0/select?f.event_type_facet.facet.limit=11&f.event_type_facet.facet.mincount=1&f.event_type_facet.facet.sort=count&f.game_system_facet.facet.limit=11&f.game_system_facet.facet.mincount=1&f.game_system_facet.facet.sort=count&f.group_facet.facet.limit=11&f.group_facet.facet.mincount=1&f.group_facet.facet.sort=count&f.year_facet.facet.limit=-1&f.year_facet.facet.mincount=1&f.year_facet.facet.sort=index&facet=true&facet.field=game_system_facet&fl=id,%0A%20%20%20%20%20%20%20%20%20%20%20score,%0A%20%20%20%20%20%20%20%20%20%20%20year_display,%0A%20%20%20%20%20%20%20%20%20%20%20title_display,%0A%20%20%20%20%20%20%20%20%20%20%20short_description_display,%0A%20%20%20%20%20%20%20%20%20%20%20long_description_display&qf=title_t%20short_description_t%20long_description_t%20gm_names_t%20year_t%20also_runs_t%20prize_t%20group_t%20event_type_t%20game_system_t%20rules_edition_t%20age_required_t%20experience_required_t%20duration_t%20website_t%20room_name_t%20table_number_t%20special_category_t%20rules_complexity_t&rows=10&sort=score%20desc,%20year_sort%20desc,%20title_sort%20asc&wt=json
+    method: post
+    uri: http://localhost:8090/solr/gencon50-v3.0.1-dev/select?wt=json
     body:
-      encoding: US-ASCII
-      string: ''
+      encoding: UTF-8
+      string: '{"params":{"qt":null,"qf":"title_t short_description_t long_description_t
+        gm_names_t year_t also_runs_t prize_t group_t event_type_t game_system_t rules_edition_t
+        age_required_t experience_required_t duration_t website_t room_name_t table_number_t
+        special_category_t rules_complexity_t","fl":"id,\n           score,\n           year_display,\n           title_display,\n           short_description_display,\n           long_description_display","rows":10,"spellcheck.q":"","facet":true,"facet.field":["year_facet","group_facet","event_type_facet","game_system_facet"],"f.year_facet.facet.sort":"index","f.year_facet.facet.mincount":1,"f.year_facet.facet.limit":-1,"f.group_facet.facet.sort":"count","f.group_facet.facet.mincount":1,"f.group_facet.facet.limit":11,"f.event_type_facet.facet.sort":"count","f.event_type_facet.facet.mincount":1,"f.event_type_facet.facet.limit":11,"f.game_system_facet.facet.sort":"count","f.game_system_facet.facet.mincount":1,"f.game_system_facet.facet.limit":11,"sort":"score
+        desc, year_sort desc, title_sort asc"},"query":{"bool":{"must":[{"edismax":{"query":""}}]}}}'
     headers:
       User-Agent:
-      - Faraday v2.7.4
+      - Faraday v2.14.3
+      Content-Type:
+      - application/json
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -18,17 +24,124 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Last-Modified:
-      - Mon, 13 Mar 2023 22:39:17 GMT
-      Etag:
-      - '"MzIyMDAwMDAwMDAwMDAwMFNvbHI="'
+      Content-Security-Policy:
+      - default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self';
+        font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self';
+        style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Xss-Protection:
+      - 1; mode=block
       Content-Type:
       - application/json;charset=utf-8
+      Vary:
+      - Accept-Encoding
       Content-Length:
-      - '7235'
+      - '12383'
     body:
       encoding: ASCII-8BIT
-      string: !binary |-
-        ewogICJyZXNwb25zZUhlYWRlciI6ewogICAgInN0YXR1cyI6MCwKICAgICJRVGltZSI6MiwKICAgICJwYXJhbXMiOnsKICAgICAgImYuZXZlbnRfdHlwZV9mYWNldC5mYWNldC5saW1pdCI6IjExIiwKICAgICAgImYuZ3JvdXBfZmFjZXQuZmFjZXQuc29ydCI6ImNvdW50IiwKICAgICAgImZhY2V0LmZpZWxkIjpbInllYXJfZmFjZXQiLAogICAgICAgICJncm91cF9mYWNldCIsCiAgICAgICAgImV2ZW50X3R5cGVfZmFjZXQiLAogICAgICAgICJnYW1lX3N5c3RlbV9mYWNldCJdLAogICAgICAiZi5ncm91cF9mYWNldC5mYWNldC5taW5jb3VudCI6IjEiLAogICAgICAiZmwiOiJpZCxcbiAgICAgICAgICAgc2NvcmUsXG4gICAgICAgICAgIHllYXJfZGlzcGxheSxcbiAgICAgICAgICAgdGl0bGVfZGlzcGxheSxcbiAgICAgICAgICAgc2hvcnRfZGVzY3JpcHRpb25fZGlzcGxheSxcbiAgICAgICAgICAgbG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5IiwKICAgICAgImYuZ3JvdXBfZmFjZXQuZmFjZXQubGltaXQiOiIxMSIsCiAgICAgICJmLmdhbWVfc3lzdGVtX2ZhY2V0LmZhY2V0LmxpbWl0IjoiMTEiLAogICAgICAiZi55ZWFyX2ZhY2V0LmZhY2V0LmxpbWl0IjoiLTEiLAogICAgICAic29ydCI6InNjb3JlIGRlc2MsIHllYXJfc29ydCBkZXNjLCB0aXRsZV9zb3J0IGFzYyIsCiAgICAgICJyb3dzIjoiMTAiLAogICAgICAiZi5ldmVudF90eXBlX2ZhY2V0LmZhY2V0LnNvcnQiOiJjb3VudCIsCiAgICAgICJmLmV2ZW50X3R5cGVfZmFjZXQuZmFjZXQubWluY291bnQiOiIxIiwKICAgICAgImYueWVhcl9mYWNldC5mYWNldC5taW5jb3VudCI6IjEiLAogICAgICAiZi5nYW1lX3N5c3RlbV9mYWNldC5mYWNldC5zb3J0IjoiY291bnQiLAogICAgICAiZi5nYW1lX3N5c3RlbV9mYWNldC5mYWNldC5taW5jb3VudCI6IjEiLAogICAgICAicWYiOiJ0aXRsZV90IHNob3J0X2Rlc2NyaXB0aW9uX3QgbG9uZ19kZXNjcmlwdGlvbl90IGdtX25hbWVzX3QgeWVhcl90IGFsc29fcnVuc190IHByaXplX3QgZ3JvdXBfdCBldmVudF90eXBlX3QgZ2FtZV9zeXN0ZW1fdCBydWxlc19lZGl0aW9uX3QgYWdlX3JlcXVpcmVkX3QgZXhwZXJpZW5jZV9yZXF1aXJlZF90IGR1cmF0aW9uX3Qgd2Vic2l0ZV90IHJvb21fbmFtZV90IHRhYmxlX251bWJlcl90IHNwZWNpYWxfY2F0ZWdvcnlfdCBydWxlc19jb21wbGV4aXR5X3QiLAogICAgICAiZmFjZXQiOiJ0cnVlIiwKICAgICAgInd0IjoianNvbiIsCiAgICAgICJmLnllYXJfZmFjZXQuZmFjZXQuc29ydCI6ImluZGV4In19LAogICJyZXNwb25zZSI6eyJudW1Gb3VuZCI6MTQ3NzYsInN0YXJ0IjowLCJtYXhTY29yZSI6MS4wLCJkb2NzIjpbCiAgICAgIHsKICAgICAgICAieWVhcl9kaXNwbGF5IjpbIjIwMTIiXSwKICAgICAgICAiaWQiOiIyMDEyLUhNTjEyMzA0NjMiLAogICAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIlwiQmxvb2QgYW5kIEd1dHMgTW9udHkhIFwiIFdXSUkgMTk0MiAtICA3MHRoIEFubml2ZXJzYXJ5ICAiXSwKICAgICAgICAic2hvcnRfZGVzY3JpcHRpb25fZGlzcGxheSI6WyIxMHRoIEFubnVhbCBGYW1pbHktVGVhbSBFdmVudCB3aXRoIE1vbnR5J3MgVGFua3MgaW4gTm9ydGggQWZyaWNhLiBKb2luIEdNICYgUnVsZXMgQXV0aG9yIFBldGUgUGFuemVyaSBpbiBhIGh1Z2UgTWluaXMgYmF0dGxlIHdpdGggaHVuZHJlZHMgb2YgdGFua3MsIHRyb29wcywgZ3VucyAmIHBsYW5lcy4gTW9zdCBGZWFyZWQgT3Bwb25lbnQgUHJpemVzLiJdLAogICAgICAgICJzY29yZSI6MS4wfSwKICAgICAgewogICAgICAgICJ5ZWFyX2Rpc3BsYXkiOlsiMjAxMiJdLAogICAgICAgICJpZCI6IjIwMTItRU5UMTIyOTM4MiIsCiAgICAgICAgInRpdGxlX2Rpc3BsYXkiOlsiXCJDb21pYyBCb29rIENvbWVkeVwiIl0sCiAgICAgICAgInNob3J0X2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiUGFydHkgdXAgYW5kIGFjY29tcGFueSB0aGUgRGFtc2VscyBvZiBEb3JraW5ndG9uIGZvciBhbm90aGVyIGFkdmVudHVyZSBpbnRvIHRoZSBkZXB0aHMgb2YgSW1wcm92aXNhdGlvbi1sYW5kLCBpbiBjZWxlYnJhdGlvbiBvZiBhbGwgdGhpbmdzIEdlZWssIERvcmsgYW5kIE5lcmQuIl0sCiAgICAgICAgInNjb3JlIjoxLjB9LAogICAgICB7CiAgICAgICAgInllYXJfZGlzcGxheSI6WyIyMDEyIl0sCiAgICAgICAgImlkIjoiMjAxMi1ITU4xMjMwNDY0IiwKICAgICAgICAidGl0bGVfZGlzcGxheSI6WyJcIkRyaXZlIG9uIFN0YWxpbmdyYWRcIiAgV1dJSSAxOTQyIC0gNzB0aCBBbm5pdmVyc2FyeSAgIl0sCiAgICAgICAgInNob3J0X2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiMTB0aCBBbm51YWwgRmFtaWx5LVRlYW0gRXZlbnQuIEEgUGFuemVyIEtvcnBzIFZzIFNvdmlldCBHdWFyZHMuIEpvaW4gR00gJiBSdWxlcyBBdXRob3IgUGV0ZSBQYW56ZXJpIGluIGEgaHVnZSBtaW5pcyBiYXR0bGUgd2l0aCBodW5kcmVkcyBvZiB0YW5rcywgdHJvb3BzLCBndW5zICYgcGxhbmVzLiBNb3N0IEZlYXJlZCBPcHBvbmVudCBQcml6ZXMuIl0sCiAgICAgICAgInNjb3JlIjoxLjB9LAogICAgICB7CiAgICAgICAgInllYXJfZGlzcGxheSI6WyIyMDEyIl0sCiAgICAgICAgImlkIjoiMjAxMi1LSUQxMjMwNDQ4IiwKICAgICAgICAidGl0bGVfZGlzcGxheSI6WyJcIkhvdyB0aGUgV2VzdCB3YXMgV2lsZFwiICAtLSAgVGhlIEdhbWUiXSwKICAgICAgICAic2hvcnRfZGVzY3JpcHRpb25fZGlzcGxheSI6WyJHcmFuZCBGbG9vciBnYW1lIGluIEZhbWlseSBGdW4gUGF2aWxpb24uIExpdHRsZSBXaWxkLVdlc3Rlcm5lcnMgYnVpbGQgRm9ydCBMaW5jb2xuLUxvZyAmIGRlZmVuZCBpdCBmcm9tIHRoZSBcIlNoeSBBbm5cIiBJbmRpYW5zIGFuZCBCaWxseSB0aGUgS2lk4oCZcyBUcmFpbiBHYW5nLiBQcml6ZXMgZm9yIGFsbCBraWRzIFByZXNjaG9vbCB0byBUZWVucyEiXSwKICAgICAgICAic2NvcmUiOjEuMH0sCiAgICAgIHsKICAgICAgICAieWVhcl9kaXNwbGF5IjpbIjIwMTIiXSwKICAgICAgICAiaWQiOiIyMDEyLVNQQTEyMzI1NzQiLAogICAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIlwiSnVua1wiIEpld2VscnkgLSBBbiBhZHZlbnR1cmUgaW4gZm9yYWdpbmciXSwKICAgICAgICAic2hvcnRfZGVzY3JpcHRpb25fZGlzcGxheSI6WyJBbnl0aGluZyB5b3UgY2FuIHRoaW5rIG9mIGlzIG1hZGUgb2YgcGFydHMgdGhhdCBjYW4gYmUgc3Vic3RpdHV0ZWQuIEluIHRoaXMgd29ya3Nob3AsIHdlIHdpbGwgc3RhcnQgZnJvbSBzY3JhdGNoIHRvIG1ha2UgYXR0cmFjdGl2ZSB3ZWFyYWJsZSBhcnQgb3V0IG9mIFwibm90aGluZy5cIiJdLAogICAgICAgICJzY29yZSI6MS4wfSwKICAgICAgewogICAgICAgICJ5ZWFyX2Rpc3BsYXkiOlsiMjAxMiJdLAogICAgICAgICJpZCI6IjIwMTItRU5UMTIyOTM4MSIsCiAgICAgICAgInRpdGxlX2Rpc3BsYXkiOlsiXCJMZSBEb3JrZSBkJ0FydGh1cjogVGhlIEh1bXBlbmluZ1wiIl0sCiAgICAgICAgInNob3J0X2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiVGhlIERhbXNlbHMgZ2l2ZSB0aGUgQmFyZCBhIGJyZWFrIGFuZCBzZXQgdGhlaXIgc2lnaHRzIG9uIHNvbWUgb2YgdGhlIG1vc3QgcmVjb2duaXphYmxlIGZpZ3VyZXMgaW4gbGl0ZXJhdHVyZSwgbm9uZSBvdGhlciB0aGFuIEtpbmcgQXJ0aHVyIGFuZCBoaXMgS2luZ2RvbSBvZiBDYW1lbG90LiAiXSwKICAgICAgICAic2NvcmUiOjEuMH0sCiAgICAgIHsKICAgICAgICAieWVhcl9kaXNwbGF5IjpbIjIwMTIiXSwKICAgICAgICAiaWQiOiIyMDEyLVJQRzEyMzM5NzQiLAogICAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIlwiTWlkbmlnaHQgaW4gdGhlIEhvdXNlIG9mIFpvc2VyXCIiXSwKICAgICAgICAic2hvcnRfZGVzY3JpcHRpb25fZGlzcGxheSI6WyJKb2luIHRoZSBiZXRhLXRlc3Qgb2YgYSBicmFuZCBuZXcgZ2FtZSwgc2V0IGFtb25nIHRoZSBzcGxlbmRvciBhbmQgZGVjYWRlbmNlIG9mIHRoZSBhZ2Ugb2YgQWxleGFuZGVyIHRoZSBHcmVhdC4iXSwKICAgICAgICAibG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIlRoZSBhbmNpZW50IG5lYXIgZWFzdCB3YXMgYSB3b3JsZCBvZiBzcGxlbmRvciBhbmQgZGVjYWRlbmNlLCBvZiBraW5ncyBhbmQgd2FycyBhbmQgaW50cmlndWVzLiBKb2luIHRoZSBiZXRhLXRlc3Qgb2YgTmVvLUJhYnlsb24sIGEgZ2FtZSB0aGF0IGNhcHR1cmVzIHRoZSBhZ2Ugb2YgU2FuZGFscHVuayBmcm9tIHRoZSBzdHJlZXRzIG9mIHRoZSBncmVhdCBjaXRpZXMgdG8gdGhlIHdhcnMgb2YgZGVtaS1nb2RzLiBDaGFyYWN0ZXIgY3JlYXRpb24gYW5kIGEgc2hvcnQgc2NlbmFyaW8uIl0sCiAgICAgICAgInNjb3JlIjoxLjB9LAogICAgICB7CiAgICAgICAgInllYXJfZGlzcGxheSI6WyIyMDEyIl0sCiAgICAgICAgImlkIjoiMjAxMi1SUEcxMjMzOTc1IiwKICAgICAgICAidGl0bGVfZGlzcGxheSI6WyJcIk1pZG5pZ2h0IGluIHRoZSBIb3VzZSBvZiBab3NlclwiIl0sCiAgICAgICAgInNob3J0X2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiSm9pbiB0aGUgYmV0YS10ZXN0IG9mIGEgYnJhbmQgbmV3IGdhbWUsIHNldCBhbW9uZyB0aGUgc3BsZW5kb3IgYW5kIGRlY2FkZW5jZSBvZiB0aGUgYWdlIG9mIEFsZXhhbmRlciB0aGUgR3JlYXQuIl0sCiAgICAgICAgImxvbmdfZGVzY3JpcHRpb25fZGlzcGxheSI6WyJUaGUgYW5jaWVudCBuZWFyIGVhc3Qgd2FzIGEgd29ybGQgb2Ygc3BsZW5kb3IgYW5kIGRlY2FkZW5jZSwgb2Yga2luZ3MgYW5kIHdhcnMgYW5kIGludHJpZ3Vlcy4gSm9pbiB0aGUgYmV0YS10ZXN0IG9mIE5lby1CYWJ5bG9uLCBhIGdhbWUgdGhhdCBjYXB0dXJlcyB0aGUgYWdlIG9mIFNhbmRhbHB1bmsgZnJvbSB0aGUgc3RyZWV0cyBvZiB0aGUgZ3JlYXQgY2l0aWVzIHRvIHRoZSB3YXJzIG9mIGRlbWktZ29kcy4gQ2hhcmFjdGVyIGNyZWF0aW9uIGFuZCBhIHNob3J0IHNjZW5hcmlvLiJdLAogICAgICAgICJzY29yZSI6MS4wfSwKICAgICAgewogICAgICAgICJ5ZWFyX2Rpc3BsYXkiOlsiMjAxMiJdLAogICAgICAgICJpZCI6IjIwMTItSE1OMTIzMDQ2NSIsCiAgICAgICAgInRpdGxlX2Rpc3BsYXkiOlsiXCJNaWR3YXkgTWFoZW0gXCIgIFdXSUkgMTk0MiAtIDcwdGggQW5uaXZlcnNhcnkgICJdLAogICAgICAgICJzaG9ydF9kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIkltcGVyaWFsIEphcGFuIGludmFkZXMgTWlkd2F5IGluIHRocmVlIGh1Z2UgY29ubmVjdGVkIEFpci1TZWEgJiBMYW5kIE1pbmlhdHVyZXMgQmF0dGxlcy4gSm9pbiBHTS9SdWxlcyBBdXRob3IgUGV0ZSBQYW56ZXJpIHdpdGggaHVuZHJlZHMgb2YgcGxhbmVzLCB0cm9vcHMgJiBOYXZ5IHNoaXBzLiBNb3N0IEZlYXJlZCBPcHBvbmVudCBQcml6ZXMuIl0sCiAgICAgICAgInNjb3JlIjoxLjB9LAogICAgICB7CiAgICAgICAgInllYXJfZGlzcGxheSI6WyIyMDEyIl0sCiAgICAgICAgImlkIjoiMjAxMi1ITU4xMjMwNDYyIiwKICAgICAgICAidGl0bGVfZGlzcGxheSI6WyJcIlJvbW1lbCBSdWxlcyB0aGUgUm9hZCFcIiBXV0lJIDE5NDIgLSA3MHRoIEFubml2ZXJzYXJ5ICAiXSwKICAgICAgICAic2hvcnRfZGVzY3JpcHRpb25fZGlzcGxheSI6WyJBZnJpa2EgS29ycHMgYXR0YWNrcyBVUyBJSSBDb3JwcyBpbiAxMHRoIEFubnVhbCBGYW1pbHkgVGVhbSBFdmVudC4gSm9pbiBHTSAmIFJ1bGVzIEF1dGhvciBQZXRlIFBhbnplcmkgJiBodWdlIG1pbmlzIGJhdHRsZSB3aXRoIGh1bmRyZWRzIG9mIHRhbmtzLCB0cm9vcHMsIGd1bnMgJiBwbGFuZXMuIE1vc3QgRmVhcmVkIE9wcG9uZW50IFByaXplcy4iXSwKICAgICAgICAic2NvcmUiOjEuMH1dCiAgfSwKICAiZmFjZXRfY291bnRzIjp7CiAgICAiZmFjZXRfcXVlcmllcyI6e30sCiAgICAiZmFjZXRfZmllbGRzIjp7CiAgICAgICJ5ZWFyX2ZhY2V0IjpbCiAgICAgICAgIjIwMDEiLDI1NTksCiAgICAgICAgIjIwMDIiLDMyODcsCiAgICAgICAgIjIwMTIiLDg5MzBdLAogICAgICAiZ3JvdXBfZmFjZXQiOlsKICAgICAgICAiTWF5ZmFpciBHYW1lcyIsNjgxLAogICAgICAgICJUcnVlIEFkdmVudHVyZXMsIEx0ZC4iLDYxNSwKICAgICAgICAiV2l6YXJkcyBvZiB0aGUgQ29hc3QiLDQyOCwKICAgICAgICAiRmFudGFzeSBGbGlnaHQgR2FtZXMiLDM3OSwKICAgICAgICAiR2FtZSBCYXNlIDciLDMwNSwKICAgICAgICAiV0l6YXJkcyBvZiB0aGUgQ29hc3QiLDIzOSwKICAgICAgICAiQ2F0YWx5c3QgR2FtZSBMYWJzIiwyMzIsCiAgICAgICAgIkdhbWUgU2FsdXRlIiwyMjksCiAgICAgICAgIlRyYWluIEdhbWVycyBBc3NvY2lhdGlvbiIsMjE1LAogICAgICAgICJQYWl6byBQdWJsaXNoaW5nIiwyMDEsCiAgICAgICAgIktvbmFtaSBEaWdpdGFsIEVudGVydGFpbm1lbnQsIEluYy4iLDE5Nl0sCiAgICAgICJldmVudF90eXBlX2ZhY2V0IjpbCiAgICAgICAgIkJHTSAtIEJvYXJkIEdhbWUiLDIzMzQsCiAgICAgICAgIlJQRyAtIFJvbGUgUGxheWluZyBHYW1lIiwxOTAzLAogICAgICAgICJSb2xlcGxheWluZyBHYW1lcyIsMTI3NSwKICAgICAgICAiQm9hcmRnYW1lcyIsOTI3LAogICAgICAgICJUQ0cgLSBUcmFkYWJsZSBDYXJkIEdhbWUiLDgzMCwKICAgICAgICAiTk1OIC0gTm9uLUhpc3RvcmljYWwgTWluaWF0dXJlcyIsNjk3LAogICAgICAgICJDR00gLSBOb24tQ29sbGVjdGlibGUgLyBUcmFkYWJsZSBDYXJkIEdhbWUiLDY0MSwKICAgICAgICAiVERBIC0gVHJ1ZSBEdW5nZW9uIEFkdmVudHVyZXMhIiw2MTMsCiAgICAgICAgIk5vbi1IaXN0b3JpY2FsIE1pbmlhdHVyZXMiLDM4NCwKICAgICAgICAiVHJhZGFibGUgQ2FyZCAmIERpY2UgR2FtZXMiLDI4NiwKICAgICAgICAiU0VNIC0gU2VtaW5hciIsMjg0XSwKICAgICAgImdhbWVfc3lzdGVtX2ZhY2V0IjpbCiAgICAgICAgIkR1bmdlb25zICYgRHJhZ29ucyIsNDI1LAogICAgICAgICJNYWdpYzogdGhlIEdhdGhlcmluZyIsMzY2LAogICAgICAgICJQYXRoZmluZGVyIiwzMzgsCiAgICAgICAgIll1LUdpLU9oISIsMTk3LAogICAgICAgICJBcnRlbWlzIFNwYWNlc2hpcCBCcmlkZ2UgU2ltdWxhdG9yIiwxNjYsCiAgICAgICAgIlNldHRsZXJzIG9mIENhdGFuIiwxNTgsCiAgICAgICAgIkNhbGwgb2YgQ3RodWxodSIsMTU3LAogICAgICAgICJbTm90IEFwcGxpY2FibGVdIiwxMjcsCiAgICAgICAgIkhlcm9DbGl4IiwxMjYsCiAgICAgICAgIlNoYWRvd3J1biIsMTIzLAogICAgICAgICJEMjAiLDExOF19LAogICAgImZhY2V0X3JhbmdlcyI6e30sCiAgICAiZmFjZXRfaW50ZXJ2YWxzIjp7fSwKICAgICJmYWNldF9oZWF0bWFwcyI6e319fQo=
-  recorded_at: Mon, 13 Mar 2023 23:59:05 GMT
-recorded_with: VCR 6.1.0
+      string: |-
+        {
+          "responseHeader":{
+            "zkConnected":true,
+            "status":0,
+            "QTime":19,
+            "params":{
+              "json":"{\"params\":{\"qt\":null,\"qf\":\"title_t short_description_t long_description_t gm_names_t year_t also_runs_t prize_t group_t event_type_t game_system_t rules_edition_t age_required_t experience_required_t duration_t website_t room_name_t table_number_t special_category_t rules_complexity_t\",\"fl\":\"id,\\n           score,\\n           year_display,\\n           title_display,\\n           short_description_display,\\n           long_description_display\",\"rows\":10,\"spellcheck.q\":\"\",\"facet\":true,\"facet.field\":[\"year_facet\",\"group_facet\",\"event_type_facet\",\"game_system_facet\"],\"f.year_facet.facet.sort\":\"index\",\"f.year_facet.facet.mincount\":1,\"f.year_facet.facet.limit\":-1,\"f.group_facet.facet.sort\":\"count\",\"f.group_facet.facet.mincount\":1,\"f.group_facet.facet.limit\":11,\"f.event_type_facet.facet.sort\":\"count\",\"f.event_type_facet.facet.mincount\":1,\"f.event_type_facet.facet.limit\":11,\"f.game_system_facet.facet.sort\":\"count\",\"f.game_system_facet.facet.mincount\":1,\"f.game_system_facet.facet.limit\":11,\"sort\":\"score desc, year_sort desc, title_sort asc\"},\"query\":{\"bool\":{\"must\":[{\"edismax\":{\"query\":\"\"}}]}}}",
+              "wt":"json"
+            }
+          },
+          "response":{
+            "numFound":260055,
+            "start":0,
+            "maxScore":1.0,
+            "numFoundExact":true,
+            "docs":[{
+              "year_display":["2025"],
+              "id":"2025-SEM25ND287398",
+              "title_display":["\"Cursed\" Design in Games"],
+              "short_description_display":["Learn more about game design as we explore \"cursed\" impossible-to-solve design problems! A veteran game designer walks you through what to look out for and how to deal with these troublesome curses."],
+              "long_description_display":["Game designers from video games, tabletop games, and card games wrestle with impossible-to-solve problems all the time, but if you know what to look out for, you can avoid and even defeat the problems that plague your games!"],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-RPG25ND286696",
+              "title_display":["\"DIABLERIE\""],
+              "short_description_display":["Everything about this experience is kept secret until the game begins. Are you ready to surrender to the Unknown?"],
+              "long_description_display":["In this experience you know nothing about what era or genre in which the narrative unfolds. Discovery will be as real as your characters and the unfolding drama is completely in your hands. Blind employs a game system of my own design which has been refined over many years of play. Are you ready to surrender to the Unknown?\n "],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-ZED25ND283422",
+              "title_display":["\"Near Future\" Science-Fiction Crisis NSDM: National Security Decision Making Game"],
+              "short_description_display":["Fast-paced version of NSDMG's geopolitical-military RPG. It's the world of today or just a few years from now. You're a key leader in a major nation. You're called in after hours. What's wrong now?"],
+              "long_description_display":["Near-future, 2-hour crisis-oriented variant of the geopolitical, military and economic role-playing National Security Decision Making MegaGame with futuristic and science fiction elements. Take a senior leadership in the US, China, Russia, or other major power, facing a world crisis that might be tomorrow's real-world headline. It's the world almost as you know it, everything's normal, then you're called in after-hours and learn that everything's no longer normal, not by a long shot. Expect anything from crazed dictators, revolutions, space pirates, environmental crises, uncontrolled and malignant artificial intelligence, universal state surveillance, new technologies, genetic breakthroughs, and other surprises in a world that is not quite \"as-you-know-it.\" Presented by the National Security Decision Making MegaGame staff."],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-ZED25ND283423",
+              "title_display":["\"Near Future\" Science-Fiction Crisis NSDM: National Security Decision Making Game"],
+              "short_description_display":["Fast-paced version of NSDMG's geopolitical-military RPG. It's the world of today or just a few years from now. You're a key leader in a major nation. You're called in after hours. What's wrong now?"],
+              "long_description_display":["Near-future, 2-hour crisis-oriented variant of the geopolitical, military and economic role-playing National Security Decision Making MegaGame with futuristic and science fiction elements. Take a senior leadership in the US, China, Russia, or other major power, facing a world crisis that might be tomorrow's real-world headline. It's the world almost as you know it, everything's normal, then you're called in after-hours and learn that everything's no longer normal, not by a long shot. Expect anything from crazed dictators, revolutions, space pirates, environmental crises, uncontrolled and malignant artificial intelligence, universal state surveillance, new technologies, genetic breakthroughs, and other surprises in a world that is not quite \"as-you-know-it.\" Presented by the National Security Decision Making MegaGame staff."],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-ZED25ND283429",
+              "title_display":["\"Near Future\" Science-Fiction Crisis NSDM: National Security Decision Making Game"],
+              "short_description_display":["Fast-paced version of NSDMG's geopolitical-military RPG. It's the world of today or just a few years from now. You're a key leader in a major nation. You're called in after hours. What's wrong now?"],
+              "long_description_display":["Near-future, 2-hour crisis-oriented variant of the geopolitical, military and economic role-playing National Security Decision Making MegaGame with futuristic and science fiction elements. Take a senior leadership in the US, China, Russia, or other major power, facing a world crisis that might be tomorrow's real-world headline. It's the world almost as you know it, everything's normal, then you're called in after-hours and learn that everything's no longer normal, not by a long shot. Expect anything from crazed dictators, revolutions, space pirates, environmental crises, uncontrolled and malignant artificial intelligence, universal state surveillance, new technologies, genetic breakthroughs, and other surprises in a world that is not quite \"as-you-know-it.\" Presented by the National Security Decision Making MegaGame staff."],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-ZED25ND283426",
+              "title_display":["\"Near Future\" Science-Fiction NSDM: National Security Decision Making MegaGame"],
+              "short_description_display":["Near-future variant of the geopolitical, military and economic role-playing game. Crazed dictators, pandemics, environmental crises, malignant AI, genetic breakthroughs, aliens, and other fun stuff."],
+              "long_description_display":["Near-future variant of the geopolitical, military and economic role-playing National Security Decision Making MegaGame. Players take senior leadership positions in a real-world nation. Explore the boundaries between science fact and science fiction. Experience world crises and experience mysterious events in this futuristic scenario. Deal with world challenges. Expect anything from crazed dictators, revolutions, pandemics, environmental crises, uncontrolled and malignant artificial intelligence, universal state surveillance, new technologies, genetic breakthroughs, first encounters, and other surprises in a world that is changing before your eyes. Presented by the National Security Decision Making MegaGame staff."],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-RPG25ND283502",
+              "title_display":["\"Remnant of a Red Mage\" an adventure with Josephine Kim"],
+              "short_description_display":["One table. One room. One adventure. Join a private game with award-winning GM and TTRPG streamer Josephine Kim.\t\t"],
+              "long_description_display":["This event is considered a VIP experience, including a 3-hour game in a private room and gifts from Kobold Press. Pre-generated characters will be provided using the rules from Tales of the Valiant. *Minors must be accompanied by an adult. *The room may not have power so make sure any electronics you bring are charged.\t"],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-RPG25ND286655",
+              "title_display":["\"Remnant of a Red Mage\" an adventure with Kai Solace"],
+              "short_description_display":["One table. One room. One adventure. Join a private game with professional game master Kai Solace.\t\t"],
+              "long_description_display":["This event is considered a VIP experience, including a 3-hour game in a private room and gifts from Kobold Press. Pre-generated characters will be provided using the rules from Tales of the Valiant. *Minors must be accompanied by an adult. *The room may not have power so make sure any electronics you bring are charged.\t"],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-RPG25ND286656",
+              "title_display":["\"Remnant of a Red Mage\" an adventure with Kujo"],
+              "short_description_display":["One table. One room. One adventure. Join a private game with TTRPG performer and Kobold Creates partner Kujo from Crit Hit Chronicles.\t\t"],
+              "long_description_display":["This event is considered a VIP experience, including a 3-hour game in a private room and gifts from Kobold Press. Pre-generated characters will be provided using the rules from Tales of the Valiant. *Minors must be accompanied by an adult. *The room may not have power so make sure any electronics you bring are charged.\t"],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-RPG25ND283508",
+              "title_display":["\"Remnant of a Red Mage\" an adventure with Mayanna Berinn"],
+              "short_description_display":["One table. One room. One adventure. Join a private game with StoryQuest producer and professional GM Mayanna Berrinn"],
+              "long_description_display":["This event is considered a VIP experience, including a 3-hour game in a private room and gifts from Kobold Press. Pre-generated characters will be provided using the rules from Tales of the Valiant. *Minors must be accompanied by an adult. *The room may not have power so make sure any electronics you bring are charged.\t"],
+              "score":1.0
+            }]
+          },
+          "facet_counts":{
+            "facet_queries":{ },
+            "facet_fields":{
+              "year_facet":["1968",2,"1969",18,"1970",14,"1971",21,"1972",18,"1974",17,"1975",48,"1976",70,"1977",102,"1978",188,"1979",155,"1980",185,"1981",248,"1982",369,"1983",373,"1984",662,"1985",401,"1986",269,"1987",512,"1988",1089,"1989",694,"1990",807,"1991",782,"1992",1003,"1993",1078,"1994",1263,"1995",1238,"1996",1174,"1997",1482,"1998",2588,"1999",2776,"2000",2585,"2001",2559,"2002",3287,"2003",2545,"2004",4556,"2005",5383,"2006",4879,"2007",5742,"2008",3458,"2009",6936,"2010",6658,"2011",8707,"2012",8930,"2013",11489,"2014",12967,"2015",14399,"2016",16663,"2017",19002,"2018",17926,"2019",19630,"2020",6741,"2021",6506,"2024",23796,"2025",25065],
+              "group_facet":["True Adventures, Ltd.",9472,"Game Base 7",7381,"Wizards of the Coast",6969,"Mayfair Games",5954,"Catalyst Game Labs",4165,"Czech Games Edition",3922,"Fantasy Flight Games",3696,"Pastimes",3676,"Fight in the Skies Society",3657,"eBash Video Game Center",3607,"Paizo Inc.",3259],
+              "event_type_facet":["BGM - Board Game",67904,"RPG - Role Playing Game",57401,"TCG - Tradable Card Game",15885,"CGM - Non-Collectible / Tradable Card Game",12725,"NMN - Non-Historical Miniatures",12644,"ZED - Isle of Misfit Events",10212,"TDA - True Dungeon Adventures!",9434,"EGM - Electronic Games",7729,"SEM - Seminar",5748,"WKS - Workshop",3366,"BG - Board Game",2989],
+              "game_system_facet":["Dungeons & Dragons",10290,"Pathfinder",5233,"Magic: The Gathering",4295,"Call of Cthulhu",3095,"Magic: the Gathering",2470,"Shadowrun",2163,"Magic The Gathering",2075,"Star Wars",1544,"Battletech",1536,"D20",1333,"N/A",1203]
+            },
+            "facet_ranges":{ },
+            "facet_intervals":{ },
+            "facet_heatmaps":{ }
+          }
+        }
+  recorded_at: Thu, 03 Dec 2026 21:02:34 GMT
+recorded_with: VCR 6.3.1

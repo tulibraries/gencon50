@@ -1,0 +1,146 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: http://localhost:8090/solr/gencon50-v3.0.1-dev/select?wt=json
+    body:
+      encoding: UTF-8
+      string: '{"params":{"qt":null,"qf":"title_t short_description_t long_description_t
+        gm_names_t year_t also_runs_t prize_t group_t event_type_t game_system_t rules_edition_t
+        age_required_t experience_required_t duration_t website_t room_name_t table_number_t
+        special_category_t rules_complexity_t","fl":"id,\n           score,\n           year_display,\n           title_display,\n           short_description_display,\n           long_description_display","rows":10,"fq":["{!term
+        f=year_facet}2019"],"facet":true,"facet.field":["year_facet","group_facet","event_type_facet","game_system_facet"],"f.year_facet.facet.sort":"index","f.year_facet.facet.mincount":1,"f.year_facet.facet.limit":-1,"f.group_facet.facet.sort":"count","f.group_facet.facet.mincount":1,"f.group_facet.facet.limit":11,"f.event_type_facet.facet.sort":"count","f.event_type_facet.facet.mincount":1,"f.event_type_facet.facet.limit":11,"f.game_system_facet.facet.sort":"count","f.game_system_facet.facet.mincount":1,"f.game_system_facet.facet.limit":11,"sort":"score
+        desc, year_sort desc, title_sort asc","defType":"lucene","spellcheck":"false"},"query":{"bool":{"must":[{"edismax":{"qf":"title_t","pf":"title_t","query":"dungeon"}},{"edismax":{"qf":"game_system_t","pf":"game_system_t","query":"Dungeons
+        \u0026 Dragons"}}]}}}'
+    headers:
+      User-Agent:
+      - Faraday v2.14.3
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Security-Policy:
+      - default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self';
+        font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self';
+        style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Xss-Protection:
+      - 1; mode=block
+      Content-Type:
+      - application/json;charset=utf-8
+      Vary:
+      - Accept-Encoding
+      Content-Length:
+      - '8970'
+    body:
+      encoding: ASCII-8BIT
+      string: |-
+        {
+          "responseHeader":{
+            "zkConnected":true,
+            "status":0,
+            "QTime":5,
+            "params":{
+              "json":"{\"params\":{\"qt\":null,\"qf\":\"title_t short_description_t long_description_t gm_names_t year_t also_runs_t prize_t group_t event_type_t game_system_t rules_edition_t age_required_t experience_required_t duration_t website_t room_name_t table_number_t special_category_t rules_complexity_t\",\"fl\":\"id,\\n           score,\\n           year_display,\\n           title_display,\\n           short_description_display,\\n           long_description_display\",\"rows\":10,\"fq\":[\"{!term f=year_facet}2019\"],\"facet\":true,\"facet.field\":[\"year_facet\",\"group_facet\",\"event_type_facet\",\"game_system_facet\"],\"f.year_facet.facet.sort\":\"index\",\"f.year_facet.facet.mincount\":1,\"f.year_facet.facet.limit\":-1,\"f.group_facet.facet.sort\":\"count\",\"f.group_facet.facet.mincount\":1,\"f.group_facet.facet.limit\":11,\"f.event_type_facet.facet.sort\":\"count\",\"f.event_type_facet.facet.mincount\":1,\"f.event_type_facet.facet.limit\":11,\"f.game_system_facet.facet.sort\":\"count\",\"f.game_system_facet.facet.mincount\":1,\"f.game_system_facet.facet.limit\":11,\"sort\":\"score desc, year_sort desc, title_sort asc\",\"defType\":\"lucene\",\"spellcheck\":\"false\"},\"query\":{\"bool\":{\"must\":[{\"edismax\":{\"qf\":\"title_t\",\"pf\":\"title_t\",\"query\":\"dungeon\"}},{\"edismax\":{\"qf\":\"game_system_t\",\"pf\":\"game_system_t\",\"query\":\"Dungeons \\u0026 Dragons\"}}]}}}",
+              "wt":"json"
+            }
+          },
+          "response":{
+            "numFound":23,
+            "start":0,
+            "maxScore":7.8973484,
+            "numFoundExact":true,
+            "docs":[{
+              "year_display":["2019"],
+              "id":"2019-RPG19156686",
+              "title_display":["Stonehell Dungeon"],
+              "short_description_display":["Do you dare enter Stonehell Dungeon? This is an old school dungeon crawl. Can you fight, sneak, and map your way to gold and glory? Players are free to sign up for more than one session."],
+              "score":7.8973484
+            },{
+              "year_display":["2019"],
+              "id":"2019-RPG19156687",
+              "title_display":["Stonehell Dungeon"],
+              "short_description_display":["Do you dare enter Stonehell Dungeon? This is an old school dungeon crawl. Can you fight, sneak, and map your way to gold and glory? Players are free to sign up for more than one session."],
+              "score":7.8973484
+            },{
+              "year_display":["2019"],
+              "id":"2019-RPG19147711",
+              "title_display":["Dual Dungeon Duel"],
+              "short_description_display":["2 teams enter the same dungeon at the same time under 2 GMs. Only one team will survive & be proclaimed winners! Magical Items, traps & tricks abound!"],
+              "long_description_display":["The ORIGINAL that has been run at Gen Con for most of the last 30 years! You have six hours to find the gong, take the wand and summon the other team for battle or track down your opponents and ambush them."],
+              "score":7.644023
+            },{
+              "year_display":["2019"],
+              "id":"2019-RPG19154118",
+              "title_display":["Dungeon Delving for Beginners"],
+              "short_description_display":["A game for the complete novice. No experience or equipment needed; perfect for children or families."],
+              "long_description_display":["Come try the game that started it all! We'll provide everything you need to learn the basics of Dungeons and Dragons 5th Edition and play in your first adventure. Children and families are welcome (although basic reading and math skills help)."],
+              "score":7.439412
+            },{
+              "year_display":["2019"],
+              "id":"2019-RPG19154119",
+              "title_display":["Dungeon Delving for Beginners"],
+              "short_description_display":["A game for the complete novice. No experience or equipment needed; perfect for children or families."],
+              "long_description_display":["Come try the game that started it all! We'll provide everything you need to learn the basics of Dungeons and Dragons 5th Edition and play in your first adventure. Children and families are welcome (although basic reading and math skills help)."],
+              "score":7.439412
+            },{
+              "year_display":["2019"],
+              "id":"2019-RPG19154594",
+              "title_display":["Dungeon Delving for Beginners"],
+              "short_description_display":["Seeking team of adventurers to undertake mission. A chance to fall in love with Dungeons and Dragons by playing a module while learning the game."],
+              "score":7.439412
+            },{
+              "year_display":["2019"],
+              "id":"2019-NMN19157048",
+              "title_display":["3D Old-School Visual Dungeon"],
+              "short_description_display":["Rescue an evil Succubus, ransom a kidnapped Elven Empress, or collect the most gold to be the best player; exotic items/familiars. Winners play for free in the final Sunday RND for the big diamond."],
+              "long_description_display":["Rescue an evil Succubus, ransom a kidnapped Elven Empress, or collect the most gold to be the best player; exotic items/familiars. Winners play for free in the final Sunday RND for the big diamond. Characters include: Human Being, Dwarf, Elf, Gnome, Halfling, Half-Orc, Half-Elven, barbarian, fighter, illusionist, assassin, archer, thief, cleric, wu jen (\"magic user\" from Oriental D&D), paladin, locksmith, cleric-assassin, illusionist-assassin, offensive cleric, defensive cleric, magic-user/fighter/thief, monk, druid, magic-user/fighter/cleric, ranger, cavalier, bard (forbidden in most other games). "],
+              "score":7.2706966
+            },{
+              "year_display":["2019"],
+              "id":"2019-NMN19157102",
+              "title_display":["3D Old-School Visual Dungeon"],
+              "short_description_display":["Rescue an evil Succubus, ransom a kidnapped Elven Empress, or collect the most gold to be the best player; exotic items/familiars. Winners play for free in the final Sunday RND for the big diamond."],
+              "long_description_display":["Rescue an evil Succubus, ransom a kidnapped Elven Empress, or collect the most gold to be the best player; exotic items/familiars. Winners play for free in the final Sunday RND for the big diamond. Characters include: Human Being, Dwarf, Elf, Gnome, Halfling, Half-Orc, Half-Elven, barbarian, fighter, illusionist, assassin, archer, thief, cleric, wu jen (\"magic user\" from Oriental D&D), paladin, locksmith, cleric-assassin, illusionist-assassin, offensive cleric, defensive cleric, magic-user/fighter/thief, monk, druid, magic-user/fighter/cleric, ranger, cavalier, bard (forbidden in most other games). "],
+              "score":7.2706966
+            },{
+              "year_display":["2019"],
+              "id":"2019-NMN19157103",
+              "title_display":["3D Old-School Visual Dungeon"],
+              "short_description_display":["Rescue an evil Succubus, ransom a kidnapped Elven Empress, or collect the most gold to be the best player; exotic items/familiars. Winners play for free in the final Sunday RND for the big diamond."],
+              "long_description_display":["Rescue an evil Succubus, ransom a kidnapped Elven Empress, or collect the most gold to be the best player; exotic items/familiars. Winners play for free in the final Sunday RND for the big diamond. Characters include: Human Being, Dwarf, Elf, Gnome, Halfling, Half-Orc, Half-Elven, barbarian, fighter, illusionist, assassin, archer, thief, cleric, wu jen (\"magic user\" from Oriental D&D), paladin, locksmith, cleric-assassin, illusionist-assassin, offensive cleric, defensive cleric, magic-user/fighter/thief, monk, druid, magic-user/fighter/cleric, ranger, cavalier, bard (forbidden in most other games). "],
+              "score":7.2706966
+            },{
+              "year_display":["2019"],
+              "id":"2019-NMN19157104",
+              "title_display":["3D Old-School Visual Dungeon"],
+              "short_description_display":["Rescue an evil Succubus, ransom a kidnapped Elven Empress, or collect the most gold to be the best player; exotic items/familiars. Winners play for free in the final Sunday RND for the big diamond."],
+              "long_description_display":["Rescue an evil Succubus, ransom a kidnapped Elven Empress, or collect the most gold to be the best player; exotic items/familiars. Winners play for free in the final Sunday RND for the big diamond. Characters include: Human Being, Dwarf, Elf, Gnome, Halfling, Half-Orc, Half-Elven, barbarian, fighter, illusionist, assassin, archer, thief, cleric, wu jen (\"magic user\" from Oriental D&D), paladin, locksmith, cleric-assassin, illusionist-assassin, offensive cleric, defensive cleric, magic-user/fighter/thief, monk, druid, magic-user/fighter/cleric, ranger, cavalier, bard (forbidden in most other games). "],
+              "score":7.2706966
+            }]
+          },
+          "facet_counts":{
+            "facet_queries":{ },
+            "facet_fields":{
+              "year_facet":["2019",23],
+              "group_facet":["WmFrog",16,"Fight in the Skies Society",3],
+              "event_type_facet":["NMN - Non-Historical Miniatures",16,"RPG - Role Playing Game",7],
+              "game_system_facet":["Dungeons & Dragons",23]
+            },
+            "facet_ranges":{ },
+            "facet_intervals":{ },
+            "facet_heatmaps":{ }
+          }
+        }
+  recorded_at: Thu, 03 Dec 2026 21:37:25 GMT
+recorded_with: VCR 6.3.1

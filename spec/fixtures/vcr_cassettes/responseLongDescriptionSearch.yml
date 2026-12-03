@@ -1,14 +1,19 @@
 ---
 http_interactions:
 - request:
-    method: get
-    uri: http://localhost:8090/solr/gencon50-1.0/select?f.event_type_facet.facet.limit=11&f.event_type_facet.facet.mincount=1&f.event_type_facet.facet.sort=count&f.game_system_facet.facet.limit=11&f.game_system_facet.facet.mincount=1&f.game_system_facet.facet.sort=count&f.group_facet.facet.limit=11&f.group_facet.facet.mincount=1&f.group_facet.facet.sort=count&f.year_facet.facet.limit=-1&f.year_facet.facet.mincount=1&f.year_facet.facet.sort=index&facet=true&facet.field=game_system_facet&fl=id,%0A%20%20%20%20%20%20%20%20%20%20%20score,%0A%20%20%20%20%20%20%20%20%20%20%20year_display,%0A%20%20%20%20%20%20%20%20%20%20%20title_display,%0A%20%20%20%20%20%20%20%20%20%20%20short_description_display,%0A%20%20%20%20%20%20%20%20%20%20%20long_description_display&q=Imperial%20Japan%20invades%20Midway%20in%20three%20huge%20connected%20Air-Sea%20&qf=title_t%20short_description_t%20long_description_t%20gm_names_t%20year_t%20also_runs_t%20prize_t%20group_t%20event_type_t%20game_system_t%20rules_edition_t%20age_required_t%20experience_required_t%20duration_t%20website_t%20room_name_t%20table_number_t%20special_category_t%20rules_complexity_t&rows=10&sort=score%20desc,%20year_sort%20desc,%20title_sort%20asc&wt=json
+    method: post
+    uri: http://localhost:8090/solr/gencon50-v3.0.1-dev/select?wt=json
     body:
-      encoding: US-ASCII
-      string: ''
+      encoding: UTF-8
+      string: '{"params":{"qt":null,"qf":"long_description_t","fl":"id,\n           score,\n           year_display,\n           title_display,\n           short_description_display,\n           long_description_display","rows":10,"pf":"long_description_t","spellcheck.q":"Gary
+        Gygax","facet":true,"facet.field":["year_facet","group_facet","event_type_facet","game_system_facet"],"f.year_facet.facet.sort":"index","f.year_facet.facet.mincount":1,"f.year_facet.facet.limit":-1,"f.group_facet.facet.sort":"count","f.group_facet.facet.mincount":1,"f.group_facet.facet.limit":11,"f.event_type_facet.facet.sort":"count","f.event_type_facet.facet.mincount":1,"f.event_type_facet.facet.limit":11,"f.game_system_facet.facet.sort":"count","f.game_system_facet.facet.mincount":1,"f.game_system_facet.facet.limit":11,"sort":"score
+        desc, year_sort desc, title_sort asc"},"query":{"bool":{"must":[{"edismax":{"qf":"long_description_t","pf":"long_description_t","query":"Gary
+        Gygax"}}]}}}'
     headers:
       User-Agent:
-      - Faraday v2.7.4
+      - Faraday v2.14.3
+      Content-Type:
+      - application/json
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -18,68 +23,25 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Last-Modified:
-      - Mon, 13 Mar 2023 22:39:17 GMT
-      Etag:
-      - '"MzIyMDAwMDAwMDAwMDAwMFNvbHI="'
+      Content-Security-Policy:
+      - default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self';
+        font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self';
+        style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Xss-Protection:
+      - 1; mode=block
       Content-Type:
       - application/json;charset=utf-8
+      Vary:
+      - Accept-Encoding
       Content-Length:
-      - '2237'
+      - '5665'
     body:
-      encoding: UTF-8
-      string: |
-        {
-          "responseHeader":{
-            "status":0,
-            "QTime":17,
-            "params":{
-              "f.event_type_facet.facet.limit":"11",
-              "f.group_facet.facet.sort":"count",
-              "facet.field":["year_facet",
-                "group_facet",
-                "event_type_facet",
-                "game_system_facet"],
-              "f.group_facet.facet.mincount":"1",
-              "fl":"id,\n           score,\n           year_display,\n           title_display,\n           short_description_display,\n           long_description_display",
-              "f.group_facet.facet.limit":"11",
-              "f.game_system_facet.facet.limit":"11",
-              "f.year_facet.facet.limit":"-1",
-              "sort":"score desc, year_sort desc, title_sort asc",
-              "rows":"10",
-              "f.event_type_facet.facet.sort":"count",
-              "f.event_type_facet.facet.mincount":"1",
-              "f.year_facet.facet.mincount":"1",
-              "q":"Imperial Japan invades Midway in three huge connected Air-Sea ",
-              "f.game_system_facet.facet.sort":"count",
-              "f.game_system_facet.facet.mincount":"1",
-              "qf":"title_t short_description_t long_description_t gm_names_t year_t also_runs_t prize_t group_t event_type_t game_system_t rules_edition_t age_required_t experience_required_t duration_t website_t room_name_t table_number_t special_category_t rules_complexity_t",
-              "facet":"true",
-              "wt":"json",
-              "f.year_facet.facet.sort":"index"}},
-          "response":{"numFound":1,"start":0,"maxScore":56.063854,"docs":[
-              {
-                "year_display":["2012"],
-                "id":"2012-HMN1230465",
-                "title_display":["\"Midway Mahem \"  WWII 1942 - 70th Anniversary  "],
-                "short_description_display":["Imperial Japan invades Midway in three huge connected Air-Sea & Land Miniatures Battles. Join GM/Rules Author Pete Panzeri with hundreds of planes, troops & Navy ships. Most Feared Opponent Prizes."],
-                "score":56.063854}]
-          },
-          "facet_counts":{
-            "facet_queries":{},
-            "facet_fields":{
-              "year_facet":[
-                "2012",1],
-              "group_facet":[],
-              "event_type_facet":[
-                "HMN - Historical Miniatures",1],
-              "game_system_facet":[
-                "NIMITZ RULES!",1]},
-            "facet_ranges":{},
-            "facet_intervals":{},
-            "facet_heatmaps":{}},
-          "spellcheck":{
-            "suggestions":[],
-            "correctlySpelled":true}}
-  recorded_at: Mon, 13 Mar 2023 23:59:08 GMT
-recorded_with: VCR 6.1.0
+      encoding: ASCII-8BIT
+      string: !binary |-
+        ewogICJyZXNwb25zZUhlYWRlciI6ewogICAgInprQ29ubmVjdGVkIjp0cnVlLAogICAgInN0YXR1cyI6MCwKICAgICJRVGltZSI6OSwKICAgICJwYXJhbXMiOnsKICAgICAgImpzb24iOiJ7XCJwYXJhbXNcIjp7XCJxdFwiOm51bGwsXCJxZlwiOlwibG9uZ19kZXNjcmlwdGlvbl90XCIsXCJmbFwiOlwiaWQsXFxuICAgICAgICAgICBzY29yZSxcXG4gICAgICAgICAgIHllYXJfZGlzcGxheSxcXG4gICAgICAgICAgIHRpdGxlX2Rpc3BsYXksXFxuICAgICAgICAgICBzaG9ydF9kZXNjcmlwdGlvbl9kaXNwbGF5LFxcbiAgICAgICAgICAgbG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5XCIsXCJyb3dzXCI6MTAsXCJwZlwiOlwibG9uZ19kZXNjcmlwdGlvbl90XCIsXCJzcGVsbGNoZWNrLnFcIjpcIkdhcnkgR3lnYXhcIixcImZhY2V0XCI6dHJ1ZSxcImZhY2V0LmZpZWxkXCI6W1wieWVhcl9mYWNldFwiLFwiZ3JvdXBfZmFjZXRcIixcImV2ZW50X3R5cGVfZmFjZXRcIixcImdhbWVfc3lzdGVtX2ZhY2V0XCJdLFwiZi55ZWFyX2ZhY2V0LmZhY2V0LnNvcnRcIjpcImluZGV4XCIsXCJmLnllYXJfZmFjZXQuZmFjZXQubWluY291bnRcIjoxLFwiZi55ZWFyX2ZhY2V0LmZhY2V0LmxpbWl0XCI6LTEsXCJmLmdyb3VwX2ZhY2V0LmZhY2V0LnNvcnRcIjpcImNvdW50XCIsXCJmLmdyb3VwX2ZhY2V0LmZhY2V0Lm1pbmNvdW50XCI6MSxcImYuZ3JvdXBfZmFjZXQuZmFjZXQubGltaXRcIjoxMSxcImYuZXZlbnRfdHlwZV9mYWNldC5mYWNldC5zb3J0XCI6XCJjb3VudFwiLFwiZi5ldmVudF90eXBlX2ZhY2V0LmZhY2V0Lm1pbmNvdW50XCI6MSxcImYuZXZlbnRfdHlwZV9mYWNldC5mYWNldC5saW1pdFwiOjExLFwiZi5nYW1lX3N5c3RlbV9mYWNldC5mYWNldC5zb3J0XCI6XCJjb3VudFwiLFwiZi5nYW1lX3N5c3RlbV9mYWNldC5mYWNldC5taW5jb3VudFwiOjEsXCJmLmdhbWVfc3lzdGVtX2ZhY2V0LmZhY2V0LmxpbWl0XCI6MTEsXCJzb3J0XCI6XCJzY29yZSBkZXNjLCB5ZWFyX3NvcnQgZGVzYywgdGl0bGVfc29ydCBhc2NcIn0sXCJxdWVyeVwiOntcImJvb2xcIjp7XCJtdXN0XCI6W3tcImVkaXNtYXhcIjp7XCJxZlwiOlwibG9uZ19kZXNjcmlwdGlvbl90XCIsXCJwZlwiOlwibG9uZ19kZXNjcmlwdGlvbl90XCIsXCJxdWVyeVwiOlwiR2FyeSBHeWdheFwifX1dfX19IiwKICAgICAgInd0IjoianNvbiIKICAgIH0KICB9LAogICJyZXNwb25zZSI6ewogICAgIm51bUZvdW5kIjoxNzEsCiAgICAic3RhcnQiOjAsCiAgICAibWF4U2NvcmUiOjE5LjAzMzM4LAogICAgIm51bUZvdW5kRXhhY3QiOnRydWUsCiAgICAiZG9jcyI6W3sKICAgICAgInllYXJfZGlzcGxheSI6WyIxOTY5Il0sCiAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIk9wZW5pbmcgc3BlZWNoIl0sCiAgICAgICJsb25nX2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiYnkgR2FyeSBHeWdheCJdLAogICAgICAiaWQiOiIxOTY5LTEiLAogICAgICAic2NvcmUiOjE5LjAzMzM4CiAgICB9LHsKICAgICAgInllYXJfZGlzcGxheSI6WyIxOTgwIl0sCiAgICAgICJpZCI6IjE5ODAtOTciLAogICAgICAidGl0bGVfZGlzcGxheSI6WyJEJkTigJRXaGVyZSBJdOKAmXMgQmVlbiBhbmQgV2hlcmUgSXTigJlzIEdvaW5nIl0sCiAgICAgICJsb25nX2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiR2FyeSBHeWdheCBvbiBEJkQ7IG5lZWQgd2Ugc2F5IG1vcmU/Il0sCiAgICAgICJzY29yZSI6MTcuOTYxNDQ5CiAgICB9LHsKICAgICAgInllYXJfZGlzcGxheSI6WyIxOTk4Il0sCiAgICAgICJpZCI6IjE5OTgtMjA2NCIsCiAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIkNhbXBhaWduIERlc2lnbmluZyBUZWNobmlxdWVzIl0sCiAgICAgICJsb25nX2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiU2VlIFNwZWFrZXJzIFByb2dyYW0gTGVjdHVyZXMgdGV4dCBmb3IgZGV0YWlscy4gU3BlYWtlcjogR2FyeSBHeWdheC4iXSwKICAgICAgInNjb3JlIjoxNy43OTQ0MjIKICAgIH0sewogICAgICAieWVhcl9kaXNwbGF5IjpbIjE5OTgiXSwKICAgICAgImlkIjoiMTk5OC0yNzcxIiwKICAgICAgInRpdGxlX2Rpc3BsYXkiOlsiR3lnYXggQW5zd2VyIEFsbCBPZiBZb3VyIFF1ZXN0aW9ucyJdLAogICAgICAibG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIlNlZSBTcGVha2VycyBQcm9ncmFtIExlY3R1cmVzIHRleHQgZm9yIGRldGFpbHMuIFNwZWFrZXI6IEdhcnkgR3lnYXguIl0sCiAgICAgICJzY29yZSI6MTcuNzk0NDIyCiAgICB9LHsKICAgICAgInllYXJfZGlzcGxheSI6WyIxOTk4Il0sCiAgICAgICJpZCI6IjE5OTgtMTE4OSIsCiAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIk5ldyBSUEcgRGVzaWduaW5nIERpY2hvdG9taWVzIl0sCiAgICAgICJsb25nX2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiU2VlIFNwZWFrZXJzIFByb2dyYW0gTGVjdHVyZXMgdGV4dCBmb3IgZGV0YWlscy4gU3BlYWtlcjogR2FyeSBHeWdheC4iXSwKICAgICAgInNjb3JlIjoxNy43OTQ0MjIKICAgIH0sewogICAgICAieWVhcl9kaXNwbGF5IjpbIjE5OTkiXSwKICAgICAgInRpdGxlX2Rpc3BsYXkiOlsiR3lnYXggQXV0b2dyYXBoIFNlc3Npb24iXSwKICAgICAgImxvbmdfZGVzY3JpcHRpb25fZGlzcGxheSI6WyJIYXZlIEdhcnkgR3lnYXggc2lnbiB5b3VyIEQmRCBTaWx2ZXIgQW5uaXZlcnNhcnkgQ29sbGVjdG9yJ3MgRWRpdGlvbiBCb3ghIl0sCiAgICAgICJpZCI6IjE5OTktMjkzNyIsCiAgICAgICJzY29yZSI6MTcuNDY5NTIKICAgIH0sewogICAgICAieWVhcl9kaXNwbGF5IjpbIjE5ODAiXSwKICAgICAgImlkIjoiMTk4MC05OCIsCiAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIkR1bmdlb25zICYgRHJhZ29ucyBSb2xlcGxheWluZyBEZW1vbnN0cmF0aW9uIl0sCiAgICAgICJsb25nX2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiR2FyeSBHeWdheCB1c2VzIHZvbHVudGVlcnMgZnJvbSB0aGUgYXVkaWVuY2UgdG8gZGVtb25zdHJhdGUgcHJvcGVyIGFuZCBpbXByb3BlciBEdW5nZW9uIE1hc3RlciB0ZWNobmlxdWVzLiJdLAogICAgICAic2NvcmUiOjE3LjAwMzgxOQogICAgfSx7CiAgICAgICJ5ZWFyX2Rpc3BsYXkiOlsiMTk5OSJdLAogICAgICAidGl0bGVfZGlzcGxheSI6WyJFdm9sdXRpb24gb2YgdGhlIEdyZXloYXdrIFdvcmxkIl0sCiAgICAgICJsb25nX2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiR2FyeSBHeWdheCwgdGhlIG1hc3RlciBzdG9yeXRlbGxlciwgZXhwbGFpbnMgaG93IEdyZXloYXdrIHN0YXJ0ZWQgYW5kIGV2b2x2ZWQgaW50byAgc3VjaCBhIG15c3RlcmlvdXMgYW5kIHBlcmlsb3VzIGxvY2F0aW9uLiBHZW4gQ29uIFN5bXBvc2l1bS4gIl0sCiAgICAgICJpZCI6IjE5OTktMjY3MCIsCiAgICAgICJzY29yZSI6MTYuMTQzMTM1CiAgICB9LHsKICAgICAgInllYXJfZGlzcGxheSI6WyIyMDI1Il0sCiAgICAgICJpZCI6IjIwMjUtQkdNMjVORDI4Njg5OSIsCiAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIkRhd24gUGF0cm9sOiAyMm5kIEFubnVhbCBHZW4gQ29uIE9wZW4iXSwKICAgICAgInNob3J0X2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiSm9pbiB1cyBmb3IgdGhpcyBwaW5uYWNsZSBldmVudCB0byBlbmQgdGhlIGNvbnZlbnRpb247IGFuIGVuZ3JhdmVkIGdvYmxldCBpcyAxc3QgcGxhY2UgZm9yIHRoaXMgZXZlbnQuICQxMC4wMCBldmVudCJdLAogICAgICAibG9uZ19kZXNjcmlwdGlvbl9kaXNwbGF5IjpbIkRhd24gUGF0cm9sIGlzIHRoZSBvbmx5IGdhbWUgcGxheWVkIGF0IGV2ZXJ5IEdlbiBDb24gYW5kIEdhcnkgR3lnYXggd2FzIGluc3RydW1lbnRhbCBpbiBwcm9tb3RpbmcgYW5kIGdldHRpbmcgdGhlIGdhbWUgcHVibGlzaGVkLiJdLAogICAgICAic2NvcmUiOjE1Ljg3NTI4CiAgICB9LHsKICAgICAgInllYXJfZGlzcGxheSI6WyIyMDI1Il0sCiAgICAgICJpZCI6IjIwMjUtQkdNMjVORDI4Njg5NCIsCiAgICAgICJ0aXRsZV9kaXNwbGF5IjpbIkRhd24gUGF0cm9sOiBDb2FzdGFsIFBhdHJvbCJdLAogICAgICAic2hvcnRfZGVzY3JpcHRpb25fZGlzcGxheSI6WyJHZXJtYW4gc2VhcGxhbmVzIHBhdHJvbGxpbmcgdGhlIE5vcnRoIFNlYSBjb2FzdCBlbmNvdW50ZXIgYSBmbGlnaHQgb2YgRGUgSGF2aWxsYW5kcyB0aGF0IGFyZSBhbHNvIHJlY29ubm9pdGVyaW5nIHRoZSBhcmVhLiBIb3cgbWFueSBwbGFuZXMgd2lsbCBlbmQgdXAgaW4gdGhlIGRyaW5rP1x0Il0sCiAgICAgICJsb25nX2Rlc2NyaXB0aW9uX2Rpc3BsYXkiOlsiRGF3biBQYXRyb2wgaXMgdGhlIG9ubHkgZ2FtZSBwbGF5ZWQgYXQgZXZlcnkgR2VuIENvbiBhbmQgR2FyeSBHeWdheCB3YXMgaW5zdHJ1bWVudGFsIGluIHByb21vdGluZyBhbmQgZ2V0dGluZyB0aGUgZ2FtZSBwdWJsaXNoZWQuIl0sCiAgICAgICJzY29yZSI6MTUuODc1MjgKICAgIH1dCiAgfSwKICAiZmFjZXRfY291bnRzIjp7CiAgICAiZmFjZXRfcXVlcmllcyI6eyB9LAogICAgImZhY2V0X2ZpZWxkcyI6ewogICAgICAieWVhcl9mYWNldCI6WyIxOTY5IiwxLCIxOTc5IiwyLCIxOTgwIiwyLCIxOTgyIiwxLCIxOTgzIiwyLCIxOTg1Iiw0LCIxOTg3IiwyLCIxOTg4IiwyLCIxOTk3IiwxLCIxOTk4Iiw0LCIxOTk5IiwzLCIyMDAwIiwzLCIyMDAxIiwyLCIyMDAyIiwyLCIyMDA5Iiw0MCwiMjAxMCIsMSwiMjAxMyIsNCwiMjAxNCIsNiwiMjAxNSIsMTksIjIwMTYiLDIsIjIwMTciLDI2LCIyMDE4IiwxLCIyMDE5Iiw1LCIyMDIxIiwyLCIyMDI0IiwxNywiMjAyNSIsMTddLAogICAgICAiZ3JvdXBfZmFjZXQiOlsiR2VuIENvbiBMTEMiLDQxLCJGaWdodCBpbiB0aGUgU2tpZXMgU29jaWV0eSIsMzIsIkxlZ2VuZHMgb2YgV2FyZ2FtaW5nIiwyMSwiVG9tYnMgU3RvbmUgZ2FtZXMiLDE3LCJHYW1lIEJhc2UgNyIsOSwiR29vZXkgQ3ViZSIsNiwiR2VuIENvbiA1MCIsNSwiTmF0aW9uYWwgQVNzb2NpYXRpb24gb2YgQ1JBemVkIEdhbWVycyIsNCwiKFRTUiBIb2JiaWVzKS4iLDIsIkdvb2RtYW4gR2FtZXMiLDIsIlBlbGdyYW5lIFByZXNzIiwyXSwKICAgICAgImV2ZW50X3R5cGVfZmFjZXQiOlsiUlBHIC0gUm9sZSBQbGF5aW5nIEdhbWUiLDgyLCJCR00gLSBCb2FyZCBHYW1lIiwzMywiSE1OIC0gSGlzdG9yaWNhbCBNaW5pYXR1cmVzIiwxNSwiU00iLDQsIlpFRCAtIElzbGUgb2YgTWlzZml0IEV2ZW50cyIsNCwiTk1OIC0gTm9uLUhpc3RvcmljYWwgTWluaWF0dXJlcyIsMywiU0VNIC0gU2VtaW5hciIsMywiU0VNSU5BUlMgJiBERU1PUyIsMywiU2VtaW5hcnMgYW5kIFNpZ25pbmdzIiwzLCI/IiwyLCJSb2xlcGxheWluZyIsMl0sCiAgICAgICJnYW1lX3N5c3RlbV9mYWNldCI6WyJBZHZhbmNlZCBEdW5nZW9ucyAmIERyYWdvbnMgIiw0MCwiRHVuZ2VvbnMgJiBEcmFnb25zIiwzNSwiRGF3biBQYXRyb2wiLDI2LCJDaGFpbm1haWwiLDUsIlNpZWdlIG9mIEJvZGVuYnVyZyIsNSwiRG9uJ3QgR2l2ZSBVcCB0aGUgU2hpcCIsNCwiRHVuZ2VvbiEiLDQsIlBhdGhmaW5kZXIiLDQsIltOb3QgQXBwbGljYWJsZV0iLDQsIlNvdXJjZSBvZiB0aGUgTmlsZSIsMywiQWR2YW5jZWQgRHVuZ2VvbnMgJiBEcmFnb25zIiwyXQogICAgfSwKICAgICJmYWNldF9yYW5nZXMiOnsgfSwKICAgICJmYWNldF9pbnRlcnZhbHMiOnsgfSwKICAgICJmYWNldF9oZWF0bWFwcyI6eyB9CiAgfSwKICAic3BlbGxjaGVjayI6ewogICAgInN1Z2dlc3Rpb25zIjpbIF0sCiAgICAiY29ycmVjdGx5U3BlbGxlZCI6dHJ1ZQogIH0KfQ==
+  recorded_at: Thu, 03 Dec 2026 21:10:47 GMT
+recorded_with: VCR 6.3.1

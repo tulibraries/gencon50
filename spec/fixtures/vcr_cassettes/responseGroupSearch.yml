@@ -1,14 +1,17 @@
 ---
 http_interactions:
 - request:
-    method: get
-    uri: http://localhost:8090/solr/gencon50-1.0/select?f.event_type_facet.facet.limit=11&f.event_type_facet.facet.mincount=1&f.event_type_facet.facet.sort=count&f.game_system_facet.facet.limit=11&f.game_system_facet.facet.mincount=1&f.game_system_facet.facet.sort=count&f.group_facet.facet.limit=11&f.group_facet.facet.mincount=1&f.group_facet.facet.sort=count&f.year_facet.facet.limit=-1&f.year_facet.facet.mincount=1&f.year_facet.facet.sort=index&facet=true&facet.field=game_system_facet&fl=id,%0A%20%20%20%20%20%20%20%20%20%20%20score,%0A%20%20%20%20%20%20%20%20%20%20%20year_display,%0A%20%20%20%20%20%20%20%20%20%20%20title_display,%0A%20%20%20%20%20%20%20%20%20%20%20short_description_display,%0A%20%20%20%20%20%20%20%20%20%20%20long_description_display&pf=group_t&q=smith&qf=group_t&rows=10&sort=score%20desc,%20year_sort%20desc,%20title_sort%20asc&wt=json
+    method: post
+    uri: http://localhost:8090/solr/gencon50-v3.0.1-dev/select?wt=json
     body:
-      encoding: US-ASCII
-      string: ''
+      encoding: UTF-8
+      string: '{"params":{"qt":null,"qf":"group_t","fl":"id,\n           score,\n           year_display,\n           title_display,\n           short_description_display,\n           long_description_display","rows":10,"pf":"group_t","spellcheck.q":"smith","facet":true,"facet.field":["year_facet","group_facet","event_type_facet","game_system_facet"],"f.year_facet.facet.sort":"index","f.year_facet.facet.mincount":1,"f.year_facet.facet.limit":-1,"f.group_facet.facet.sort":"count","f.group_facet.facet.mincount":1,"f.group_facet.facet.limit":11,"f.event_type_facet.facet.sort":"count","f.event_type_facet.facet.mincount":1,"f.event_type_facet.facet.limit":11,"f.game_system_facet.facet.sort":"count","f.game_system_facet.facet.mincount":1,"f.game_system_facet.facet.limit":11,"sort":"score
+        desc, year_sort desc, title_sort asc"},"query":{"bool":{"must":[{"edismax":{"qf":"group_t","pf":"group_t","query":"smith"}}]}}}'
     headers:
       User-Agent:
-      - Faraday v2.7.4
+      - Faraday v2.14.3
+      Content-Type:
+      - application/json
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -18,69 +21,118 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Last-Modified:
-      - Mon, 13 Mar 2023 22:39:17 GMT
-      Etag:
-      - '"MzIyMDAwMDAwMDAwMDAwMFNvbHI="'
+      Content-Security-Policy:
+      - default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self';
+        font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self';
+        style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Xss-Protection:
+      - 1; mode=block
       Content-Type:
       - application/json;charset=utf-8
+      Vary:
+      - Accept-Encoding
       Content-Length:
-      - '1910'
+      - '5184'
     body:
-      encoding: UTF-8
-      string: |
+      encoding: ASCII-8BIT
+      string: |-
         {
           "responseHeader":{
+            "zkConnected":true,
             "status":0,
             "QTime":1,
             "params":{
-              "f.event_type_facet.facet.limit":"11",
-              "f.group_facet.facet.sort":"count",
-              "facet.field":["year_facet",
-                "group_facet",
-                "event_type_facet",
-                "game_system_facet"],
-              "f.group_facet.facet.mincount":"1",
-              "fl":"id,\n           score,\n           year_display,\n           title_display,\n           short_description_display,\n           long_description_display",
-              "f.group_facet.facet.limit":"11",
-              "f.game_system_facet.facet.limit":"11",
-              "f.year_facet.facet.limit":"-1",
-              "sort":"score desc, year_sort desc, title_sort asc",
-              "rows":"10",
-              "f.event_type_facet.facet.sort":"count",
-              "f.event_type_facet.facet.mincount":"1",
-              "f.year_facet.facet.mincount":"1",
-              "q":"smith",
-              "f.game_system_facet.facet.sort":"count",
-              "f.game_system_facet.facet.mincount":"1",
-              "qf":"group_t",
-              "pf":"group_t",
-              "facet":"true",
-              "wt":"json",
-              "f.year_facet.facet.sort":"index"}},
-          "response":{"numFound":1,"start":0,"maxScore":8.365456,"docs":[
-              {
-                "year_display":["2012"],
-                "id":"2012-ENT1233888",
-                "title_display":["Tom Smith... Live In Concert"],
-                "short_description_display":["A fantastic night of comedy music finishes with The World's Fastest Filker, bringing gaming, computers, movies, dark fantasy, silly Cthulhu stuff, and a bloody awful lot of puns."],
-                "score":8.365456}]
+              "json":"{\"params\":{\"qt\":null,\"qf\":\"group_t\",\"fl\":\"id,\\n           score,\\n           year_display,\\n           title_display,\\n           short_description_display,\\n           long_description_display\",\"rows\":10,\"pf\":\"group_t\",\"spellcheck.q\":\"smith\",\"facet\":true,\"facet.field\":[\"year_facet\",\"group_facet\",\"event_type_facet\",\"game_system_facet\"],\"f.year_facet.facet.sort\":\"index\",\"f.year_facet.facet.mincount\":1,\"f.year_facet.facet.limit\":-1,\"f.group_facet.facet.sort\":\"count\",\"f.group_facet.facet.mincount\":1,\"f.group_facet.facet.limit\":11,\"f.event_type_facet.facet.sort\":\"count\",\"f.event_type_facet.facet.mincount\":1,\"f.event_type_facet.facet.limit\":11,\"f.game_system_facet.facet.sort\":\"count\",\"f.game_system_facet.facet.mincount\":1,\"f.game_system_facet.facet.limit\":11,\"sort\":\"score desc, year_sort desc, title_sort asc\"},\"query\":{\"bool\":{\"must\":[{\"edismax\":{\"qf\":\"group_t\",\"pf\":\"group_t\",\"query\":\"smith\"}}]}}}",
+              "wt":"json"
+            }
+          },
+          "response":{
+            "numFound":26,
+            "start":0,
+            "maxScore":4.613081,
+            "numFoundExact":true,
+            "docs":[{
+              "year_display":["2006"],
+              "id":"2006-NMN00278",
+              "title_display":["The Crossroads"],
+              "long_description_display":["At a quiet crossroads, an advance scouting force from Morder searching for provisions and supplies is met by warriors of Rohan and their allies. The rules used will be Clash of Swords, which is a new fantasy skirmish ruleset under developement."],
+              "score":4.613081
+            },{
+              "year_display":["2018"],
+              "id":"2018-BGM18144171",
+              "title_display":["Sheeple: The Best Game in the Ewe-niverse"],
+              "short_description_display":["A hilarious party game where you start as a sheep & are trying to evolve into sheep-person. To win, you must think like a sheep!"],
+              "score":3.9480557
+            },{
+              "year_display":["2018"],
+              "id":"2018-BGM18144172",
+              "title_display":["Sheeple: The Best Game in the Ewe-niverse"],
+              "short_description_display":["A hilarious party game where you start as a sheep & are trying to evolve into sheep-person. To win, you must think like a sheep!"],
+              "score":3.9480557
+            },{
+              "year_display":["2018"],
+              "id":"2018-BGM18144174",
+              "title_display":["Sheeple: The Best Game in the Ewe-niverse"],
+              "short_description_display":["A hilarious party game where you start as a sheep & are trying to evolve into sheep-person. To win, you must think like a sheep!"],
+              "score":3.9480557
+            },{
+              "year_display":["2018"],
+              "id":"2018-BGM18144175",
+              "title_display":["Sheeple: The Best Game in the Ewe-niverse"],
+              "short_description_display":["A hilarious party game where you start as a sheep & are trying to evolve into sheep-person. To win, you must think like a sheep!"],
+              "score":3.9480557
+            },{
+              "year_display":["2018"],
+              "id":"2018-BGM18144176",
+              "title_display":["Sheeple: The Best Game in the Ewe-niverse"],
+              "short_description_display":["A hilarious party game where you start as a sheep & are trying to evolve into sheep-person. To win, you must think like a sheep!"],
+              "score":3.9480557
+            },{
+              "year_display":["2018"],
+              "id":"2018-BGM18144177",
+              "title_display":["Sheeple: The Best Game in the Ewe-niverse"],
+              "short_description_display":["A hilarious party game where you start as a sheep & are trying to evolve into sheep-person. To win, you must think like a sheep!"],
+              "score":3.9480557
+            },{
+              "year_display":["2018"],
+              "id":"2018-BGM18144178",
+              "title_display":["Sheeple: The Best Game in the Ewe-niverse"],
+              "short_description_display":["A hilarious party game where you start as a sheep & are trying to evolve into sheep-person. To win, you must think like a sheep!"],
+              "score":3.9480557
+            },{
+              "year_display":["2018"],
+              "id":"2018-BGM18144179",
+              "title_display":["Sheeple: The Best Game in the Ewe-niverse"],
+              "short_description_display":["A hilarious party game where you start as a sheep & are trying to evolve into sheep-person. To win, you must think like a sheep!"],
+              "score":3.9480557
+            },{
+              "year_display":["2018"],
+              "id":"2018-BGM18144180",
+              "title_display":["Sheeple: The Best Game in the Ewe-niverse"],
+              "short_description_display":["A hilarious party game where you start as a sheep & are trying to evolve into sheep-person. To win, you must think like a sheep!"],
+              "score":3.9480557
+            }]
           },
           "facet_counts":{
-            "facet_queries":{},
+            "facet_queries":{ },
             "facet_fields":{
-              "year_facet":[
-                "2012",1],
-              "group_facet":[
-                "Tom Smith Online",1],
-              "event_type_facet":[
-                "ENT - Entertainment Events",1],
-              "game_system_facet":[]},
-            "facet_ranges":{},
-            "facet_intervals":{},
-            "facet_heatmaps":{}},
+              "year_facet":["2006",1,"2012",1,"2018",24],
+              "group_facet":["A Smith Games",24,"Kevin Smith",1,"Tom Smith Online",1],
+              "event_type_facet":["BGM - Board Game",24,"ENT - Entertainment Events",1,"NMN - Non-Historical Miniatures",1],
+              "game_system_facet":["Sheeple",24,"Clash of Swords",1]
+            },
+            "facet_ranges":{ },
+            "facet_intervals":{ },
+            "facet_heatmaps":{ }
+          },
           "spellcheck":{
-            "suggestions":[],
-            "correctlySpelled":true}}
-  recorded_at: Mon, 13 Mar 2023 23:59:09 GMT
-recorded_with: VCR 6.1.0
+            "suggestions":[ ],
+            "correctlySpelled":true
+          }
+        }
+  recorded_at: Thu, 03 Dec 2026 21:02:34 GMT
+recorded_with: VCR 6.3.1

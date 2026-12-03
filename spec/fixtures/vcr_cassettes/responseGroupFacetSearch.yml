@@ -2,13 +2,13 @@
 http_interactions:
 - request:
     method: get
-    uri: http://localhost:8090/solr/gencon50-1.0/select?f.event_type_facet.facet.limit=11&f.event_type_facet.facet.mincount=1&f.event_type_facet.facet.sort=count&f.game_system_facet.facet.limit=11&f.game_system_facet.facet.mincount=1&f.game_system_facet.facet.sort=count&f.group_facet.facet.limit=11&f.group_facet.facet.mincount=1&f.group_facet.facet.sort=count&f.year_facet.facet.limit=-1&f.year_facet.facet.mincount=1&f.year_facet.facet.sort=index&facet=true&facet.field=game_system_facet&fl=id,%0A%20%20%20%20%20%20%20%20%20%20%20score,%0A%20%20%20%20%20%20%20%20%20%20%20year_display,%0A%20%20%20%20%20%20%20%20%20%20%20title_display,%0A%20%20%20%20%20%20%20%20%20%20%20short_description_display,%0A%20%20%20%20%20%20%20%20%20%20%20long_description_display&fq=%7B!term%20f=group_facet%7DFantasy%20Flight%20Games&qf=title_t%20short_description_t%20long_description_t%20gm_names_t%20year_t%20also_runs_t%20prize_t%20group_t%20event_type_t%20game_system_t%20rules_edition_t%20age_required_t%20experience_required_t%20duration_t%20website_t%20room_name_t%20table_number_t%20special_category_t%20rules_complexity_t&rows=10&sort=score%20desc,%20year_sort%20desc,%20title_sort%20asc&wt=json
+    uri: http://localhost:8090/solr/gencon50-v3.0.1-dev/select?f.event_type_facet.facet.limit=11&f.event_type_facet.facet.mincount=1&f.event_type_facet.facet.sort=count&f.game_system_facet.facet.limit=11&f.game_system_facet.facet.mincount=1&f.game_system_facet.facet.sort=count&f.group_facet.facet.limit=11&f.group_facet.facet.mincount=1&f.group_facet.facet.sort=count&f.year_facet.facet.limit=-1&f.year_facet.facet.mincount=1&f.year_facet.facet.sort=index&facet=true&facet.field=game_system_facet&fl=id,%0A%20%20%20%20%20%20%20%20%20%20%20score,%0A%20%20%20%20%20%20%20%20%20%20%20year_display,%0A%20%20%20%20%20%20%20%20%20%20%20title_display,%0A%20%20%20%20%20%20%20%20%20%20%20short_description_display,%0A%20%20%20%20%20%20%20%20%20%20%20long_description_display&fq=%7B!term%20f=group_facet%7DFantasy%20Flight%20Games&qf=title_t%20short_description_t%20long_description_t%20gm_names_t%20year_t%20also_runs_t%20prize_t%20group_t%20event_type_t%20game_system_t%20rules_edition_t%20age_required_t%20experience_required_t%20duration_t%20website_t%20room_name_t%20table_number_t%20special_category_t%20rules_complexity_t&rows=10&sort=score%20desc,%20year_sort%20desc,%20title_sort%20asc&wt=json
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.7.4
+      - Faraday v2.14.3
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -18,28 +18,38 @@ http_interactions:
       code: 200
       message: OK
     headers:
+      Content-Security-Policy:
+      - default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self';
+        font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self';
+        style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Xss-Protection:
+      - 1; mode=block
       Last-Modified:
-      - Mon, 13 Mar 2023 22:39:17 GMT
+      - Wed, 02 Dec 2026 19:57:40 GMT
       Etag:
-      - '"MzIyMDAwMDAwMDAwMDAwMFNvbHI="'
+      - '"ZjAwMDAwMDAwMDAwMDAwU29scg==--gzip"'
       Content-Type:
       - application/json;charset=utf-8
+      Vary:
+      - Accept-Encoding
       Content-Length:
-      - '5720'
+      - '10475'
     body:
-      encoding: UTF-8
-      string: |
+      encoding: ASCII-8BIT
+      string: |-
         {
           "responseHeader":{
+            "zkConnected":true,
             "status":0,
-            "QTime":0,
+            "QTime":2,
             "params":{
               "f.event_type_facet.facet.limit":"11",
               "f.group_facet.facet.sort":"count",
-              "facet.field":["year_facet",
-                "group_facet",
-                "event_type_facet",
-                "game_system_facet"],
+              "facet.field":["year_facet","group_facet","event_type_facet","game_system_facet"],
               "f.group_facet.facet.mincount":"1",
               "fl":"id,\n           score,\n           year_display,\n           title_display,\n           short_description_display,\n           long_description_display",
               "f.group_facet.facet.limit":"11",
@@ -56,95 +66,98 @@ http_interactions:
               "qf":"title_t short_description_t long_description_t gm_names_t year_t also_runs_t prize_t group_t event_type_t game_system_t rules_edition_t age_required_t experience_required_t duration_t website_t room_name_t table_number_t special_category_t rules_complexity_t",
               "facet":"true",
               "wt":"json",
-              "f.year_facet.facet.sort":"index"}},
-          "response":{"numFound":379,"start":0,"maxScore":1.0,"docs":[
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1237644",
-                "title_display":["A Game of Thrones"],
-                "short_description_display":["Westeros bleeds in this thrilling new edition of the classic game of battle and diplomacy based on George R.R. Martin's A Song of Ice and Fire."],
-                "score":1.0},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1237645",
-                "title_display":["A Game of Thrones"],
-                "short_description_display":["Westeros bleeds in this thrilling new edition of the classic game of battle and diplomacy based on George R.R. Martin's A Song of Ice and Fire."],
-                "score":1.0},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1231725",
-                "title_display":["A Game of Thrones: The Board Game 2nd Edition"],
-                "short_description_display":["Westeros bleeds in this thrilling new edition of the classic game of battle and diplomacy based on George R.R. Martin's A Song of Ice and Fire."],
-                "score":1.0},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1236875",
-                "title_display":["A Game of Thrones: The Board Game 2nd Edition"],
-                "short_description_display":["Westeros bleeds in this thrilling new edition of the classic game of battle and diplomacy based on George R.R. Martin's A Song of Ice and Fire."],
-                "score":1.0},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1231722",
-                "title_display":["A Game of Thrones: The Board Game 2nd Edition"],
-                "short_description_display":["Westeros bleeds in this thrilling new edition of the classic game of battle and diplomacy based on George R.R. Martin's A Song of Ice and Fire."],
-                "score":1.0},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1236876",
-                "title_display":["A Game of Thrones: The Board Game 2nd Edition"],
-                "short_description_display":["Westeros bleeds in this thrilling new edition of the classic game of battle and diplomacy based on George R.R. Martin's A Song of Ice and Fire."],
-                "score":1.0},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1231723",
-                "title_display":["A Game of Thrones: The Board Game 2nd Edition"],
-                "short_description_display":["Westeros bleeds in this thrilling new edition of the classic game of battle and diplomacy based on George R.R. Martin's A Song of Ice and Fire."],
-                "score":1.0},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1239037",
-                "title_display":["A Game of Thrones: The Board Game 2nd Edition"],
-                "short_description_display":["Westeros bleeds in this thrilling new edition of the classic game of battle and diplomacy based on George R.R. Martin's A Song of Ice and Fire."],
-                "score":1.0},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1231726",
-                "title_display":["A Game of Thrones: The Board Game 2nd Edition"],
-                "short_description_display":["Westeros bleeds in this thrilling new edition of the classic game of battle and diplomacy based on George R.R. Martin's A Song of Ice and Fire."],
-                "score":1.0},
-              {
-                "year_display":["2012"],
-                "id":"2012-BGM1236877",
-                "title_display":["A Game of Thrones: The Board Game 2nd Edition"],
-                "short_description_display":["Westeros bleeds in this thrilling new edition of the classic game of battle and diplomacy based on George R.R. Martin's A Song of Ice and Fire."],
-                "score":1.0}]
+              "f.year_facet.facet.sort":"index"
+            }
+          },
+          "response":{
+            "numFound":3696,
+            "start":0,
+            "maxScore":1.0,
+            "numFoundExact":true,
+            "docs":[{
+              "year_display":["2025"],
+              "id":"2025-CGM25ND283842",
+              "title_display":["Arkham Horror LCG: Film Fatale Scenario"],
+              "short_description_display":["Players will visit Lot C in Hollywood with hopes of solving disappearing props and possessed extras."],
+              "long_description_display":["\"Mysterious things are happening on Hollywood's Lot C. The three pictures being filmed are experiencing some strange occurrences on set, and it's up to your team of 1-4 investigators to find the source of this madness. Bring your decks, and prepare for a scenario made for the Silver Screen!\n \n Players will receive an exclusive promo card for playing in this ticked event! Knowledge of the game rules is required to participate.\""],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-CGM25ND283843",
+              "title_display":["Arkham Horror LCG: Film Fatale Scenario"],
+              "short_description_display":["Players will visit Lot C in Hollywood with hopes of solving disappearing props and possessed extras."],
+              "long_description_display":["\"Mysterious things are happening on Hollywood's Lot C. The three pictures being filmed are experiencing some strange occurrences on set, and it's up to your team of 1-4 investigators to find the source of this madness. Bring your decks, and prepare for a scenario made for the Silver Screen!\n \n Players will receive an exclusive promo card for playing in this ticked event! Knowledge of the game rules is required to participate.\""],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-CGM25ND283860",
+              "title_display":["Arkham Horror LCG: Film Fatale Scenario"],
+              "short_description_display":["Players will visit Lot C in Hollywood with hopes of solving disappearing props and possessed extras."],
+              "long_description_display":["\"Mysterious things are happening on Hollywood's Lot C. The three pictures being filmed are experiencing some strange occurrences on set, and it's up to your team of 1-4 investigators to find the source of this madness. Bring your decks, and prepare for a scenario made for the Silver Screen!\n \n Players will receive an exclusive promo card for playing in this ticked event! Knowledge of the game rules is required to participate.\""],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-CGM25ND283862",
+              "title_display":["Arkham Horror LCG: Film Fatale Scenario"],
+              "short_description_display":["Players will visit Lot C in Hollywood with hopes of solving disappearing props and possessed extras."],
+              "long_description_display":["\"Mysterious things are happening on Hollywood's Lot C. The three pictures being filmed are experiencing some strange occurrences on set, and it's up to your team of 1-4 investigators to find the source of this madness. Bring your decks, and prepare for a scenario made for the Silver Screen!\n \n Players will receive an exclusive promo card for playing in this ticked event! Knowledge of the game rules is required to participate.\""],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-CGM25ND283864",
+              "title_display":["Arkham Horror LCG: Film Fatale Scenario"],
+              "short_description_display":["Players will visit Lot C in Hollywood with hopes of solving disappearing props and possessed extras."],
+              "long_description_display":["\"Mysterious things are happening on Hollywood's Lot C. The three pictures being filmed are experiencing some strange occurrences on set, and it's up to your team of 1-4 investigators to find the source of this madness. Bring your decks, and prepare for a scenario made for the Silver Screen!\n \n Players will receive an exclusive promo card for playing in this ticked event! Knowledge of the game rules is required to participate.\""],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-CGM25ND283866",
+              "title_display":["Arkham Horror LCG: Film Fatale Scenario"],
+              "short_description_display":["Players will visit Lot C in Hollywood with hopes of solving disappearing props and possessed extras."],
+              "long_description_display":["\"Mysterious things are happening on Hollywood's Lot C. The three pictures being filmed are experiencing some strange occurrences on set, and it's up to your team of 1-4 investigators to find the source of this madness. Bring your decks, and prepare for a scenario made for the Silver Screen!\n \n Players will receive an exclusive promo card for playing in this ticked event! Knowledge of the game rules is required to participate.\""],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-CGM25ND281150",
+              "title_display":["Arkham Horror LCG: Murder at the Excelsior Hotel Scenario"],
+              "short_description_display":["Investigators will work together to determine why one of their own has committed murder at the Excelsior hotel."],
+              "long_description_display":["The Excelsior Hotel has played host to all sorts of troubling rumors and bizarre occurrences lately, but when the investigators are called to help, they find themselves embroiled in its schemes. Now they must contend with nosy hotel guests, persistent police officers, and suspicious hotel staff as they try to uncover the truth! Players will receive an exclusive promo card for playing in this ticked event! Knowledge of the game rules is required to participate."],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-CGM25ND283835",
+              "title_display":["Arkham Horror LCG: Murder at the Excelsior Hotel Scenario"],
+              "short_description_display":["Investigators will work together to determine why one of their own has committed murder at the Excelsior hotel."],
+              "long_description_display":["The Excelsior Hotel has played host to all sorts of troubling rumors and bizarre occurrences lately, but when the investigators are called to help, they find themselves embroiled in its schemes. Now they must contend with nosy hotel guests, persistent police officers, and suspicious hotel staff as they try to uncover the truth! Players will receive an exclusive promo card for playing in this ticked event! Knowledge of the game rules is required to participate."],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-CGM25ND283838",
+              "title_display":["Arkham Horror LCG: Murder at the Excelsior Hotel Scenario"],
+              "short_description_display":["Investigators will work together to determine why one of their own has committed murder at the Excelsior hotel."],
+              "long_description_display":["The Excelsior Hotel has played host to all sorts of troubling rumors and bizarre occurrences lately, but when the investigators are called to help, they find themselves embroiled in its schemes. Now they must contend with nosy hotel guests, persistent police officers, and suspicious hotel staff as they try to uncover the truth! Players will receive an exclusive promo card for playing in this ticked event! Knowledge of the game rules is required to participate."],
+              "score":1.0
+            },{
+              "year_display":["2025"],
+              "id":"2025-CGM25ND283840",
+              "title_display":["Arkham Horror LCG: Murder at the Excelsior Hotel Scenario"],
+              "short_description_display":["Investigators will work together to determine why one of their own has committed murder at the Excelsior hotel."],
+              "long_description_display":["The Excelsior Hotel has played host to all sorts of troubling rumors and bizarre occurrences lately, but when the investigators are called to help, they find themselves embroiled in its schemes. Now they must contend with nosy hotel guests, persistent police officers, and suspicious hotel staff as they try to uncover the truth! Players will receive an exclusive promo card for playing in this ticked event! Knowledge of the game rules is required to participate."],
+              "score":1.0
+            }]
           },
           "facet_counts":{
-            "facet_queries":{},
+            "facet_queries":{ },
             "facet_fields":{
-              "year_facet":[
-                "2012",379],
-              "group_facet":[
-                "Fantasy Flight Games",379],
-              "event_type_facet":[
-                "BGM - Board Game",277,
-                "CGM - Non-Collectible / Tradable Card Game",72,
-                "NMN - Non-Historical Miniatures",28,
-                "SEM - Seminar",2],
-              "game_system_facet":[
-                "Elder Sign",31,
-                "Descent: Journeys in the Dark",28,
-                "Wiz-War",23,
-                "Arcana",16,
-                "Infiltration",16,
-                "The Adventurers: The Pyramid of Horus",16,
-                "Battlestar Galactica: The Board Game",15,
-                "A Game of Thrones: The Board Game",14,
-                "Dust Tactics",14,
-                "Fortress America",14,
-                "Deadwood",13]},
-            "facet_ranges":{},
-            "facet_intervals":{},
-            "facet_heatmaps":{}}}
-  recorded_at: Mon, 13 Mar 2023 23:59:09 GMT
-recorded_with: VCR 6.1.0
+              "year_facet":["1998",7,"2003",53,"2004",144,"2005",29,"2006",116,"2007",207,"2008",51,"2009",150,"2010",262,"2011",768,"2012",379,"2013",430,"2014",402,"2015",152,"2016",53,"2017",81,"2018",76,"2019",96,"2020",8,"2024",142,"2025",90],
+              "group_facet":["Fantasy Flight Games",3696],
+              "event_type_facet":["BGM - Board Game",2167,"CGM - Non-Collectible / Tradable Card Game",479,"RPG - Role Playing Game",305,"TCG - Tradable Card Game",275,"NMN - Non-Historical Miniatures",169,"BG - Board Game",103,"CGM - Non-Collectible/Tradable Card Game",71,"CG - Card Game",34,"TCG - Tradable Card/Dice Game",31,"SEM - Seminar",27,"ZED - Isle of Misfit Events",11],
+              "game_system_facet":["Star Wars: Unlimited",166,"Descent: Journeys in the Dark",148,"Mansions of Madness",118,"Rune Age",101,"Star Wars",101,"Elder Sign",98,"Arkham Horror",83,"Tannhauser",80,"Chaos in the Old World",78,"Cosmic Encounter",78,"Twilight Imperium",71]
+            },
+            "facet_ranges":{ },
+            "facet_intervals":{ },
+            "facet_heatmaps":{ }
+          }
+        }
+  recorded_at: Thu, 03 Dec 2026 21:02:34 GMT
+recorded_with: VCR 6.3.1
