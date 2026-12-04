@@ -11,7 +11,6 @@ on:
 
 env:
   RAILS_ENV: test
-  SOLR_URL: "http://localhost:8090/solr/gencon50-1.0/"
 
 jobs:
   lint:

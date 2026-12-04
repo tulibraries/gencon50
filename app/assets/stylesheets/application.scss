@@ -168,10 +168,15 @@ ul.facet-values li {
 .navbar.navbar-default.navbar-static-top {
 	margin-bottom: 10;
 	background-color: #000;
+
+	.advanced_search {
+		color: #fff !important;
+	}
+
 	.btn-primary {
 		color: #fff;
-    background-color: #7e8d1d;
-    border-color: #7e8d1d;
+    background-color: #6c7919;
+    border-color: #6c7919;
 	}
 	.btn-primary:hover {
 		color: #000;
@@ -184,6 +189,11 @@ ul.facet-values li {
  
   .search-query-form {
 	width: 56%;
+
+	@media (max-width: 767.98px) {
+		width: 100%;
+	}
+
   }
 
   .submit-search-text {
@@ -206,4 +216,23 @@ ul.facet-values li {
 	#content {
 		margin-top: 28px;
 	}
+}
+
+form.advanced {
+  input.form-control[type="text"]:not(:focus),
+  select#sort:not(:focus) {
+    border-color: #929292;
+  }
+
+  #advanced-search-submit {
+    color: #fff;
+    background-color: #6c7919;
+    border-color: #6c7919;
+
+    &:hover {
+      color: #000;
+      background-color: #c1d62e;
+      border-color: #000;
+    }
+  }
 }

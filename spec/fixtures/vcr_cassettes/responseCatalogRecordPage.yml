@@ -2,13 +2,13 @@
 http_interactions:
 - request:
     method: get
-    uri: http://localhost:8090/solr/gencon50-1.0/get?fl=*&ids=2002-8084&q=%7B!term%20f=id%20v=$id%7D&qt=document&rows=1&wt=json
+    uri: http://localhost:8090/solr/gencon50-v3.0.1-dev/get?fl=*&ids=2002-8084&q=%7B!term%20f=id%20v=$id%7D&qt=document&rows=1&wt=json
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.7.4
+      - Faraday v2.14.3
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -18,55 +18,72 @@ http_interactions:
       code: 200
       message: OK
     headers:
+      Content-Security-Policy:
+      - default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self';
+        font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self';
+        style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Xss-Protection:
+      - 1; mode=block
       Last-Modified:
-      - Mon, 13 Mar 2023 22:39:17 GMT
+      - Wed, 02 Dec 2026 19:57:40 GMT
       Etag:
-      - '"MzIyMDAwMDAwMDAwMDAwMFNvbHI="'
+      - '"ZjAwMDAwMDAwMDAwMDAwU29scg=="'
       Content-Type:
       - application/json;charset=utf-8
+      Vary:
+      - Accept-Encoding
       Content-Length:
-      - '2044'
+      - '2008'
     body:
       encoding: UTF-8
-      string: |
+      string: |-
         {
-          "response":{"numFound":1,"start":0,"docs":[
-              {
-                "year_display":["2002"],
-                "year_facet":["2002"],
-                "year_sort":2002,
-                "year_t":["2002"],
-                "title_display":["Warhammer Fantasy Roleplaying, A Grimm World of Perilous Adventure"],
-                "title_sort":"Warhammer Fantasy Roleplaying, A Grimm World of Perilous Adventure",
-                "title_t":["Warhammer Fantasy Roleplaying, A Grimm World of Perilous Adventure"],
-                "game_system_display":["Warhammer Fantasy Roleplaying"],
-                "game_system_facet":["Warhammer Fantasy Roleplaying"],
-                "game_system_t":["Warhammer Fantasy Roleplaying"],
-                "long_description_display":["A clear, cool morning brings an adventure that six young friends will never forget. Folklore hints that a witch cursed the town 300 years ago, but the truth may be much more sinister."],
-                "long_description_t":["A clear, cool morning brings an adventure that six young friends will never forget. Folklore hints that a witch cursed the town 300 years ago, but the truth may be much more sinister."],
-                "event_type_display":["Roleplaying Games"],
-                "event_type_facet":["Roleplaying Games"],
-                "event_type_t":["Roleplaying Games"],
-                "game_id_display":["2002-8084"],
-                "id":"2002-8084",
-                "duration_display":["3:45:00"],
-                "duration_t":["3:45:00"],
-                "cost_display":["$3.00"],
-                "cost_t":["$3.00"],
-                "maximum_players_display":["6"],
-                "maximum_players_t":["6"],
-                "rules_complexity_display":["S-1"],
-                "rules_complexity_t":["S-1"],
-                "location_display":["101C:5"],
-                "location_t":["101C:5"],
-                "gm_names_display":["Hogshead Publishing Limited"],
-                "gm_names_t":["Hogshead Publishing Limited"],
-                "start_date_time_display":["8/8/2002"],
-                "start_date_time_t":["8/8/2002"],
-                "original_order_display":["723"],
-                "_version_":1760292321450000388,
-                "year":"2023-03-13T22:12:56.311Z",
-                "timestamp":"2023-03-13T22:12:56.311Z"}]
-          }}
-  recorded_at: Mon, 13 Mar 2023 23:59:06 GMT
-recorded_with: VCR 6.1.0
+          "response":{
+            "numFound":1,
+            "start":0,
+            "numFoundExact":true,
+            "docs":[{
+              "year_display":["2002"],
+              "year_facet":["2002"],
+              "year_sort":2002,
+              "year_t":["2002"],
+              "title_display":["Warhammer Fantasy Roleplaying, A Grimm World of Perilous Adventure"],
+              "title_sort":"Warhammer Fantasy Roleplaying, A Grimm World of Perilous Adventure",
+              "title_t":["Warhammer Fantasy Roleplaying, A Grimm World of Perilous Adventure"],
+              "game_system_display":["Warhammer Fantasy Roleplaying"],
+              "game_system_facet":["Warhammer Fantasy Roleplaying"],
+              "game_system_t":["Warhammer Fantasy Roleplaying"],
+              "long_description_display":["A clear, cool morning brings an adventure that six young friends will never forget. Folklore hints that a witch cursed the town 300 years ago, but the truth may be much more sinister."],
+              "long_description_t":["A clear, cool morning brings an adventure that six young friends will never forget. Folklore hints that a witch cursed the town 300 years ago, but the truth may be much more sinister."],
+              "event_type_display":["Roleplaying Games"],
+              "event_type_facet":["Roleplaying Games"],
+              "event_type_t":["Roleplaying Games"],
+              "game_id_display":["8084"],
+              "id":"2002-8084",
+              "duration_display":["3:45:00"],
+              "duration_t":["3:45:00"],
+              "cost_display":["$3.00"],
+              "cost_t":["$3.00"],
+              "maximum_players_display":["6"],
+              "maximum_players_t":["6"],
+              "rules_complexity_display":["S-1"],
+              "rules_complexity_t":["S-1"],
+              "location_display":["101C:5"],
+              "location_t":["101C:5"],
+              "gm_names_display":["Hogshead Publishing Limited"],
+              "gm_names_t":["Hogshead Publishing Limited"],
+              "start_date_time_display":["8/8/2002"],
+              "start_date_time_t":["8/8/2002"],
+              "original_order_display":["723"],
+              "_version_":1883495580806676480,
+              "year":"2026-12-02T19:56:00.478Z",
+              "timestamp":"2026-12-02T19:56:00.478Z"
+            }]
+          }
+        }
+  recorded_at: Thu, 03 Dec 2026 21:02:34 GMT
+recorded_with: VCR 6.3.1

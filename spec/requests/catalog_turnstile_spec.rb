@@ -18,6 +18,29 @@ RSpec.describe "Catalog Turnstile protection", type: :request do
     challenge_config.enabled = original_enabled
   end
 
+  describe "GET /catalog/facet/:id" do
+    it "challenges an unverified request before retrieving facet values" do
+      expect_any_instance_of(CatalogController)
+        .not_to receive(:facet)
+
+      get "/catalog/facet/game_system_facet"
+
+      expect(response).to have_http_status(:forbidden)
+    end
+  end
+
+  describe "GET /catalog/facet_suggest/:id" do
+    it "challenges an unverified request before retrieving facet suggestions" do
+      expect_any_instance_of(CatalogController)
+        .not_to receive(:facet)
+
+      get "/catalog/facet_suggest/game_system_facet",
+        params: { query_fragment: "bunny" }
+
+      expect(response).to have_http_status(:forbidden)
+    end
+  end
+
   describe "GET /catalog" do
     it "challenges an unverified request before tracking searches or searching Solr" do
       expect_any_instance_of(Blacklight::SearchService)
@@ -25,6 +48,36 @@ RSpec.describe "Catalog Turnstile protection", type: :request do
 
       expect do
         get "/catalog", params: { q: "turnstile regression test" }
+      end.not_to change(Search, :count)
+
+      expect(response).to have_http_status(:forbidden)
+    end
+  end
+
+  describe "GET /catalog/advanced" do
+    it "challenges an unverified request before rendering the advanced search form" do
+      expect_any_instance_of(CatalogController)
+        .not_to receive(:advanced_search)
+
+      get "/catalog/advanced"
+
+      expect(response).to have_http_status(:forbidden)
+    end
+  end
+
+  describe "GET / with advanced search parameters" do
+    it "challenges an unverified advanced search before tracking searches or searching Solr" do
+      expect_any_instance_of(Blacklight::SearchService)
+        .not_to receive(:search_results)
+
+      expect do
+        get "/", params: {
+          op: "must",
+          clause: {
+            "0" => { field: "title", query: "dungeon" },
+            "1" => { field: "game_system_t", query: "Dungeons & Dragons" }
+          }
+        }
       end.not_to change(Search, :count)
 
       expect(response).to have_http_status(:forbidden)

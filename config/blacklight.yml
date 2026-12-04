@@ -3,7 +3,7 @@ development:
   url: <%= ENV['SOLR_URL'] || "http://localhost:8090/solr/gencon50-1.0" %>
 test: &test
   adapter: solr
-  url: <%= ENV['SOLR_URL'] || "http://localhost:8090/solr/gencon50-1.0" %>
+  url: <%= ENV.fetch('TEST_SOLR_URL', 'http://localhost:8090/solr/gencon50-v3.0.1-dev') %>
 production:
   adapter: solr
   url: <%= ENV['SOLR_URL'] || "http://localhost:8090/solr/gencon50-1.0" %>

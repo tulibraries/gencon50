@@ -13,12 +13,12 @@
 
 <% content_for(:container_header) do -%>
   <%= render 'search_results_header' %>
-  <%= render 'constraints' %>
+  <%= render blacklight_config.view_config(document_index_view_type).constraints_component.new(search_state: search_state) %>
 <% end %>
 
 <%= content_for(:container_header) %>
 
-<%= render 'search_header' %>
+<%= render blacklight_config.view_config(document_index_view_type).search_header_component.new %>
 
 <h2 class="sr-only visually-hidden"><%= t('blacklight.search.search_results') %></h2>
 

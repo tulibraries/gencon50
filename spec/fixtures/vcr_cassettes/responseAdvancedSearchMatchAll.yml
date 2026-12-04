@@ -1,0 +1,141 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: http://localhost:8090/solr/gencon50-v3.0.1-dev/select?wt=json
+    body:
+      encoding: UTF-8
+      string: '{"params":{"qt":null,"qf":"title_t short_description_t long_description_t
+        gm_names_t year_t also_runs_t prize_t group_t event_type_t game_system_t rules_edition_t
+        age_required_t experience_required_t duration_t website_t room_name_t table_number_t
+        special_category_t rules_complexity_t","fl":"id,\n           score,\n           year_display,\n           title_display,\n           short_description_display,\n           long_description_display","rows":10,"facet":true,"facet.field":["year_facet","group_facet","event_type_facet","game_system_facet"],"f.year_facet.facet.sort":"index","f.year_facet.facet.mincount":1,"f.year_facet.facet.limit":-1,"f.group_facet.facet.sort":"count","f.group_facet.facet.mincount":1,"f.group_facet.facet.limit":11,"f.event_type_facet.facet.sort":"count","f.event_type_facet.facet.mincount":1,"f.event_type_facet.facet.limit":11,"f.game_system_facet.facet.sort":"count","f.game_system_facet.facet.mincount":1,"f.game_system_facet.facet.limit":11,"sort":"score
+        desc, year_sort desc, title_sort asc","defType":"lucene","spellcheck":"false"},"query":{"bool":{"must":[{"edismax":{"qf":"title_t","pf":"title_t","query":"dungeon"}},{"edismax":{"qf":"game_system_t","pf":"game_system_t","query":"Dungeons
+        \u0026 Dragons"}}]}}}'
+    headers:
+      User-Agent:
+      - Faraday v2.14.3
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Security-Policy:
+      - default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self';
+        font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self';
+        style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Xss-Protection:
+      - 1; mode=block
+      Content-Type:
+      - application/json;charset=utf-8
+      Vary:
+      - Accept-Encoding
+      Content-Length:
+      - '7034'
+    body:
+      encoding: ASCII-8BIT
+      string: |-
+        {
+          "responseHeader":{
+            "zkConnected":true,
+            "status":0,
+            "QTime":8,
+            "params":{
+              "json":"{\"params\":{\"qt\":null,\"qf\":\"title_t short_description_t long_description_t gm_names_t year_t also_runs_t prize_t group_t event_type_t game_system_t rules_edition_t age_required_t experience_required_t duration_t website_t room_name_t table_number_t special_category_t rules_complexity_t\",\"fl\":\"id,\\n           score,\\n           year_display,\\n           title_display,\\n           short_description_display,\\n           long_description_display\",\"rows\":10,\"facet\":true,\"facet.field\":[\"year_facet\",\"group_facet\",\"event_type_facet\",\"game_system_facet\"],\"f.year_facet.facet.sort\":\"index\",\"f.year_facet.facet.mincount\":1,\"f.year_facet.facet.limit\":-1,\"f.group_facet.facet.sort\":\"count\",\"f.group_facet.facet.mincount\":1,\"f.group_facet.facet.limit\":11,\"f.event_type_facet.facet.sort\":\"count\",\"f.event_type_facet.facet.mincount\":1,\"f.event_type_facet.facet.limit\":11,\"f.game_system_facet.facet.sort\":\"count\",\"f.game_system_facet.facet.mincount\":1,\"f.game_system_facet.facet.limit\":11,\"sort\":\"score desc, year_sort desc, title_sort asc\",\"defType\":\"lucene\",\"spellcheck\":\"false\"},\"query\":{\"bool\":{\"must\":[{\"edismax\":{\"qf\":\"title_t\",\"pf\":\"title_t\",\"query\":\"dungeon\"}},{\"edismax\":{\"qf\":\"game_system_t\",\"pf\":\"game_system_t\",\"query\":\"Dungeons \\u0026 Dragons\"}}]}}}",
+              "wt":"json"
+            }
+          },
+          "response":{
+            "numFound":325,
+            "start":0,
+            "maxScore":7.8973484,
+            "numFoundExact":true,
+            "docs":[{
+              "year_display":["2019"],
+              "id":"2019-RPG19156686",
+              "title_display":["Stonehell Dungeon"],
+              "short_description_display":["Do you dare enter Stonehell Dungeon? This is an old school dungeon crawl. Can you fight, sneak, and map your way to gold and glory? Players are free to sign up for more than one session."],
+              "score":7.8973484
+            },{
+              "year_display":["2019"],
+              "id":"2019-RPG19156687",
+              "title_display":["Stonehell Dungeon"],
+              "short_description_display":["Do you dare enter Stonehell Dungeon? This is an old school dungeon crawl. Can you fight, sneak, and map your way to gold and glory? Players are free to sign up for more than one session."],
+              "score":7.8973484
+            },{
+              "year_display":["2018"],
+              "id":"2018-RPG18135434",
+              "title_display":["Stonehell Dungeon"],
+              "short_description_display":["Old school megadungeon exploration. Each session is a different adventure. For gold & glory!"],
+              "score":7.8973484
+            },{
+              "year_display":["2018"],
+              "id":"2018-RPG18135435",
+              "title_display":["Stonehell Dungeon"],
+              "short_description_display":["Old school megadungeon exploration. Each session is a different adventure. For gold & glory!"],
+              "score":7.8973484
+            },{
+              "year_display":["2018"],
+              "id":"2018-RPG18135436",
+              "title_display":["Stonehell Dungeon"],
+              "short_description_display":["Old school megadungeon exploration. Each session is a different adventure. For gold & glory!"],
+              "score":7.8973484
+            },{
+              "year_display":["2018"],
+              "id":"2018-RPG18135437",
+              "title_display":["Stonehell Dungeon"],
+              "short_description_display":["Old school megadungeon exploration. Each session is a different adventure. For gold & glory!"],
+              "score":7.8973484
+            },{
+              "year_display":["2019"],
+              "id":"2019-RPG19147711",
+              "title_display":["Dual Dungeon Duel"],
+              "short_description_display":["2 teams enter the same dungeon at the same time under 2 GMs. Only one team will survive & be proclaimed winners! Magical Items, traps & tricks abound!"],
+              "long_description_display":["The ORIGINAL that has been run at Gen Con for most of the last 30 years! You have six hours to find the gong, take the wand and summon the other team for battle or track down your opponents and ambush them."],
+              "score":7.644023
+            },{
+              "year_display":["2018"],
+              "id":"2018-RPG18132776",
+              "title_display":["Blood & Bones Dungeon"],
+              "short_description_display":["3 villagers have been kidnapped & dragged to the nearby dungeon. Can you find them in time? An introductory scenario designed for kids & their parents. Kids play heroes. Parents play henchmen."],
+              "score":7.644023
+            },{
+              "year_display":["2018"],
+              "id":"2018-RPG18126480",
+              "title_display":["Dual Dungeon Duel"],
+              "short_description_display":["The ORIGINAL DDD! 2 teams of 8 people EACH enter the same dungeon at the same time under 2 GMs. Only 1 team will survive & be proclaimed winners! Magical Items, traps & tricks abound!"],
+              "long_description_display":["The ORIGINAL Dual Dungeon Duel that has been run at Gen Con for most of the last 35 years! Two teams of 8 people EACH enter the same dungeon at the same time under 2 separate GMs. Only one team will survive and be proclaimed the winners! You have six hours to find the gong, take the wand and summon the other team for battle or track down your opponents and ambush them. Magical Items, traps and tricks abound!\n "],
+              "score":7.644023
+            },{
+              "year_display":["2017"],
+              "id":"2017-RPG17104714",
+              "title_display":["Dual Dungeon Duel"],
+              "short_description_display":["The ORIGINAL DDD! 2 teams of 8 people EACH enter the same dungeon at the same time under 2 GMs. Only one team will survive & be proclaimed winners! Magical Items, traps & tricks abound!"],
+              "long_description_display":["The ORIGINAL Dual Dungeon Duel that has been run at Gen Con for most of the last 30 years! Two teams of 8 people EACH enter the same dungeon at the same time under 2 separate GMs. Only one team will survive and be proclaimed the winners! You have six hours to find the gong, take the wand and summon the other team for battle or track down your opponents and ambush them. Magical Items, traps and tricks abound!"],
+              "score":7.644023
+            }]
+          },
+          "facet_counts":{
+            "facet_queries":{ },
+            "facet_fields":{
+              "year_facet":["2000",17,"2002",17,"2003",19,"2004",2,"2005",44,"2006",1,"2007",9,"2008",1,"2009",4,"2010",3,"2011",2,"2012",4,"2013",15,"2014",3,"2015",9,"2016",10,"2017",11,"2018",41,"2019",23,"2021",28,"2024",18,"2025",44],
+              "group_facet":["Gooey Cube",54,"WmFrog",49,"Goodman Games",43,"Nexus Game Lounge",15,"Mesa Mundi",14,"Gamebase 7",13,"Game Base 7",12,"AAW Games",9,"Fight in the Skies Society",9,"Renegade Master Productions",6,"Atom Switch, Inc.",4],
+              "event_type_facet":["RPG - Role Playing Game",237,"NMN - Non-Historical Miniatures",50,"Roleplaying",17,"Roleplaying Games",17,"RPGA - Role Playing Gamers Association",4],
+              "game_system_facet":["Dungeons & Dragons",236,"Dungeons and Dragons",44,"Advanced Dungeons & Dragons",30,"Advanced Dungeons and Dragons (2nd Ed)",13,"Classic Dungeons and Dragons",1,"Dungeons & Dragons Miniatures",1]
+            },
+            "facet_ranges":{ },
+            "facet_intervals":{ },
+            "facet_heatmaps":{ }
+          }
+        }
+  recorded_at: Thu, 03 Dec 2026 21:33:00 GMT
+recorded_with: VCR 6.3.1

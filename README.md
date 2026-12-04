@@ -85,35 +85,62 @@ In a web browser, visit http://localhost:3000 and search the Gencon programs for
 
 ## Running the Tests
 
-Setup for developing new request and feature tests
+Tests run standalone and do not require a live Solr instance or Solr credentials
+for routine execution. Request and feature specifications use recorded VCR
+cassettes stored in `spec/fixtures/vcr_cassettes`.
 
-Tests run standalone and do not require a live Solr instance for routine execution.
-
-Execute your specs with:
+Execute the full test suite with:
 
     bundle exec rspec spec
 
-To re-record VCR cassettes, pass the VCR arg to rspec
+### VCR Configuration
 
-Re-recording cassettes requires an instance of Solr to connect to. To update the
-initial index data used to create those fixtures, go to `ansible-playbook-solrcloud`,
-restart the SolrCloud instance with `make up-lite`, and ensure the DAG has populated
-the target collection.
+VCR configuration is centralized in `spec/rails_helper.rb`.
+
+- Recording is disabled by default.
+- Requests are matched by HTTP method, URI, and request body.
+- Authorization headers and embedded URI credentials are removed before recording.
+- The `TEST_SOLR_URL` environment variable controls the test Solr endpoint,
+  independently of the `SOLR_URL` used by development and production.
+- The default test endpoint is `http://localhost:8090/solr/gencon50-v3.0.1-dev`.
+
+### Recording VCR Cassettes
+
+Recording requires a running Solr instance with a populated Gencon50 collection.
+Ensure that the target collection is available and contains the expected data
+before recording. An existing SolrCloud instance does not need to be restarted.
+
+Set `TEST_SOLR_URL` to the target Solr endpoint, including authentication
+credentials if required. Do not commit credentials to the repository.
+
+To record or replace cassettes for the full test suite:
 
     VCR=all bundle exec rspec spec
-    or
+
+To record or replace cassettes for a specific specification:
+
     VCR=all bundle exec rspec spec/features/visit_site_spec.rb
 
-Ensure that requests to the Solr server are in VCR blocks set initially to record. For example:
+The `VCR=all` setting replaces recorded interactions and removes unused
+interactions from the affected cassettes.
 
-    VCR.use_cassette("responseDefaultIndex", record: :once) do
+Individual cassette blocks inherit the centralized recording configuration:
+
+    VCR.use_cassette("responseDefaultIndex") do
       get "?search_field=all_fields&q="
     end
 
-Note the `:record` mode is set to once. After you perform this spec, change the record mode to `:none`.
+After recording:
 
-Subsequent runs of the specs should execute without need to connect to the Solr server. At this point, you may go to the
-`ansible-playbook-solrcloud` directory and stop SolrCloud instance with `make down`
+1. Review the recorded cassettes for credentials and sensitive information.
+2. Verify that recorded requests and responses contain the expected data.
+3. Update test assertions where necessary to reflect the recorded dataset.
+4. Unset any temporary `TEST_SOLR_URL` override.
+5. Run the full test suite with recording disabled:
+
+       VCR=none bundle exec rspec spec
+
+Subsequent test executions use the recorded cassettes without connecting to Solr.
 
 ## CI/CD
 
