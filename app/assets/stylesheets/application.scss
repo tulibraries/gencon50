@@ -219,7 +219,8 @@ ul.facet-values li {
 }
 
 form.advanced {
-  input.form-control[type="text"]:not(:focus) {
+  input.form-control[type="text"]:not(:focus),
+  select#sort:not(:focus) {
     border-color: #929292;
   }
 
