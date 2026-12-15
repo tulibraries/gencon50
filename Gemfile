@@ -58,6 +58,8 @@ group :test do
   gem "capybara", ">= 3.36"
   gem "rspec"
   gem "rspec-rails"
+  gem "simplecov", require: false
+  gem "simplecov-lcov", require: false
   gem "vcr"
 end
 

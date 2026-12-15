@@ -7,3 +7,4 @@ node_modules
 *.tar
 *.zip
 Makefile
+/coverage
