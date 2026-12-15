@@ -413,6 +413,8 @@ GEM
     sass-embedded (1.99.0-x86_64-linux-musl)
       google-protobuf (~> 4.31)
     securerandom (0.4.1)
+    simplecov (1.3.2)
+    simplecov-lcov (0.9.0)
     skylight (7.0.0)
       activesupport (>= 7.1.0)
     solr_wrapper (4.1.3)
@@ -514,6 +516,8 @@ DEPENDENCIES
   rspec
   rspec-rails
   rubocop-rails
+  simplecov
+  simplecov-lcov
   skylight
   solr_wrapper
   spring

@@ -6,6 +6,8 @@ date: 2020-04-14
 
 # Blacklight Instance for The Best 50 Years in Gaming site (Version 2)
 
+[![Coverage Status](https://coveralls.io/repos/github/tulibraries/gencon50/badge.svg?branch=main)](https://coveralls.io/github/tulibraries/gencon50?branch=main)
+
 ## System Requirements
 
 Requires Ruby 3.4.2

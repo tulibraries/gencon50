@@ -45,3 +45,6 @@
 
 # Ignore key files for decrypting credentials and more.
 /config/credentials/*.key
+
+# Ignore test coverage reports
+/coverage
